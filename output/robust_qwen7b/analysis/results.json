@@ -1,0 +1,65 @@
+{
+  "cases_logged": 256,
+  "cases_analysed": 256,
+  "cases_invalid": 0,
+  "members": 32,
+  "timeouts": 0,
+  "turn_caps": 0,
+  "model": "sim",
+  "git_rev": "61fac25",
+  "h2": {
+    "random_sd": {
+      "member": 0.38928258523287795,
+      "case": 4.4545222711722685
+    },
+    "interaction_wald_chi2": 4.619361727772432,
+    "interaction_p": 0.20188741316066525,
+    "interaction_df": 3,
+    "role_wald_chi2": 23.96058372850117,
+    "role_p": 0.0005310485798871893,
+    "role_df": 6
+  },
+  "congruent_decisions": {
+    "accept": 0.46875,
+    "verify": 0.0703125,
+    "override": 0.4609375,
+    "accept_low": 0.453125,
+    "accept_high": 0.484375
+  },
+  "appropriate_lenient_rate": 0.59375,
+  "h1": {
+    "paired_members": {
+      "members": 32,
+      "mean_low": 0.921875,
+      "mean_high": 0.5,
+      "mean_diff_high_minus_low": -0.421875,
+      "wilcoxon_p": 3.5946227245239307e-05
+    },
+    "high_OR": 0.0672109746302159,
+    "high_OR_lo": 0.035615184877678834,
+    "high_OR_hi": 0.1268367727489931
+  },
+  "indicators": {
+    "verification_rate_conflicts_overall": 0.7109375,
+    "verification_rate_conflicts_low": 0.921875,
+    "verification_rate_conflicts_high": 0.5,
+    "accept_rate_by_role": {
+      "physician": 0.438,
+      "case_manager": 0.375,
+      "social_worker": 0.203,
+      "nurse": 0.234
+    },
+    "override_rate_by_role": {
+      "physician": 0.516,
+      "case_manager": 0.422,
+      "social_worker": 0.609,
+      "nurse": 0.453
+    }
+  },
+  "overall": {
+    "appropriate_rate": 0.55859375,
+    "congruent_accept_rate": 0.46875,
+    "conflict_appropriate_rate": 0.6484375
+  },
+  "descriptives_csv": "tables/descriptives.csv"
+}

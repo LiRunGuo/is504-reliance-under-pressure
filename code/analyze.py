@@ -223,7 +223,7 @@ def figures(desc, df, out):
 
     conf = df[df["congruent"] == 0]
     fig, ax = plt.subplots(figsize=(5.6, 3.2))
-    width = 0.36
+    width = 0.30
     for i, d in enumerate(["optimistic", "pessimistic"]):
         vals, los, his = [], [], []
         for wl in ["low", "high"]:
@@ -233,7 +233,7 @@ def figures(desc, df, out):
             vals.append(k / n * 100)
             los.append(lo * 100)
             his.append(hi * 100)
-        x = np.arange(2) + (i - 0.5) * width
+        x = np.arange(2) + (i - 0.5) * (width + 0.04)
         yerr = np.vstack([np.array(vals) - np.array(los), np.array(his) - np.array(vals)])
         ax.bar(x, vals, width, yerr=yerr, capsize=3, alpha=0.85,
                label=("Over-optimistic prediction" if d == "optimistic" else "Over-pessimistic prediction"))

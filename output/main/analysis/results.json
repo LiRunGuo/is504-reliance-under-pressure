@@ -9,8 +9,8 @@
   "git_rev": "61fac25",
   "h2": {
     "random_sd": {
-      "member": 0.31402562216335217,
-      "case": 2.3517919968127643
+      "member": 0.3140251838758338,
+      "case": 2.351792346207366
     },
     "interaction_wald_chi2": 0.6380135566770463,
     "interaction_p": 0.887677517319744,
@@ -19,6 +19,14 @@
     "role_p": 0.06472839764748776,
     "role_df": 6
   },
+  "congruent_decisions": {
+    "accept": 0.671875,
+    "verify": 0.2265625,
+    "override": 0.1015625,
+    "accept_low": 0.53125,
+    "accept_high": 0.8125
+  },
+  "appropriate_lenient_rate": 0.83984375,
   "h1": {
     "paired_members": {
       "members": 32,
@@ -27,9 +35,9 @@
       "mean_diff_high_minus_low": -0.296875,
       "wilcoxon_p": 0.0007245573223565189
     },
-    "high_OR": 0.12389342922259039,
-    "high_OR_lo": 0.06976222582066541,
-    "high_OR_hi": 0.22002712247157213
+    "high_OR": 0.12389335038498837,
+    "high_OR_lo": 0.06976217929485894,
+    "high_OR_hi": 0.2200269891905265
   },
   "indicators": {
     "verification_rate_conflicts_overall": 0.7890625,
