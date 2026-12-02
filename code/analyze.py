@@ -176,8 +176,8 @@ def paired_checking(df):
 
 def table_tex(desc, path):
     lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
-             r"Role & Appropriate (low) & Appropriate (high) & Verify conflicts (low) & Verify conflicts (high) & "
-             r"Accept (low) & Accept (high) \\", r"\midrule"]
+             r"Role & Appropriate, low & Appropriate, high & Checked conflicts, low & Checked conflicts, high & "
+             r"Accepted, low & Accepted, high \\", r"\midrule"]
     for role in ROLE_ORDER + ["all"]:
         r = desc[desc["role_key"] == role]
         lo, hi = r[r["workload"] == "low"].iloc[0], r[r["workload"] == "high"].iloc[0]

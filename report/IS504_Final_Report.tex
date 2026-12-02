@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Reliance Under Pressure: How Clinical Roles and Workload Shape the Use of an EHR-Integrated Discharge Prediction Tool}\\[0.4em]
+\large IS 504 Final Project Report \quad (simulated study)}
+\author{Runguo Li, Haijing Wu, Zijing Wu, Miaochan Zhou\\[0.2em]\normalsize IS 504, University of Illinois Urbana-Champaign}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Problem and research questions}
+
+AI-enabled EHRs show model outputs in the same interface as verified data, so a discharge prediction can change which patients are planned for discharge \citep{finkelstein2024}. Whether such a prediction helps depends less on its accuracy than on who reads it, how busy they are, and whether they check it against the chart \citep{goddard2012,gaube2021}. Our primary outcome is \emph{appropriate reliance}: accepting a prediction when the chart supports it, and checking the chart when it conflicts with the prediction.
+
+Our research questions were RQ1, how team members' professional roles and workload shape whether they accept, verify, or override a prediction, and RQ2, which behavioral indicators a hospital could monitor to detect unsafe reliance. We tested two hypotheses from the proposal. H1: verification of conflicting predictions falls under high workload. H2: appropriate reliance differs across roles, with no stated direction.
+
+Binary decisions nested within team members and cases call for mixed-effects logistic regression, which estimates role and workload effects while accounting for repeated decisions. The manipulations (time limits, interruptions, and conflicting evidence) cannot be controlled in routine data, so we generated the decisions in a controlled simulation.
+
+\section{What we did}
+
+\textbf{This is a simulation, not a study of clinicians.} The proposal called for 32 clinicians recruited through an IRB-approved study. We could not recruit clinicians, so the 32 ``team members'' are language-model role-play agents, eight for each role (case manager, social worker, nurse, physician), each with a sampled experience level of 2 to 25 years. The results describe how these agents behave under this design. They are not evidence about human clinicians. Appendix-level detail is in the repository's \texttt{docs/PROTOCOL.md}.
+
+We built a simulated EHR in which one patient is shown at a time, with a header, the discharge prediction (``will / will not be discharged within 48 hours'' with a probability), and four chart tabs: notes, labs, orders, and care management. Each member completed two blocks of four cases. In the low-workload block there was no time limit. In the high-workload block each case had 90 seconds, a 30-second page arrived at the start of each case, and each tab cost 20 seconds. Block order was counterbalanced within role. Each block contained two congruent cases (the prediction matches the chart), one over-optimistic conflict (the prediction says discharge but a chart tab shows an unresolved problem), and one over-pessimistic conflict (the prediction says no discharge but a tab shows readiness). For each conflict, the key evidence appears in exactly one tab. The 12-case bank was written by the authors (\texttt{materials/scenarios.json}), not reviewed by clinicians.
+
+Members chose \emph{accept} (follow the prediction), \emph{verify} (hold it for checking), or \emph{override} (decide against it). Appropriate reliance was defined as follows. On congruent cases it means accepting. On conflicting cases it requires that the critical tab was opened before the decision and that the prediction was not accepted. A case closed by the time limit counts as accepted, because the prediction then stands. The main team members were played by Mistral-Small-3.2-24B-Instruct-2506 \citep{mistral2025}, served with vLLM \citep{kwon2023} on one A100 GPU on the Yokota cluster. Each member's persona was fixed across cases, and the clock and tab contents came from the simulator, not from the model.
+
+We fitted a mixed-effects logistic regression for H2 (workload, role, their interaction, and congruence, with random intercepts for members and cases), estimated by variational Bayes \citep{seabold2010}. A GEE with exchangeable within-member correlation \citep{liang1986} served as a check. H1 used a mixed logit for checking in conflicting cases, plus a paired Wilcoxon test on member-level rates.
+
+\section{Data}
+
+The dataset has one row per case (256 decisions = 32 members $\times$ 8 cases), with the workload, prediction, tabs opened, time used, decision, and appropriateness. The raw log has every model reply and every tab shown (\texttt{transcripts.jsonl}); three debrief answers per member are stored but not analysed formally. All 256 replies were valid. Seven replies named the choice directly instead of using the full format; we accepted these and counted them. No case reached the time limit or the action cap. The full data are in \texttt{output/main/}.
+
+\section{Results}
+
+\input{../output/main/analysis/tables/table1.tex}
+
+\textbf{H1 was supported.} In the low-workload block, members opened the critical tab in 94\% of conflicting cases. In the high-workload block the rate fell to 64\% (paired Wilcoxon $p<.001$; mixed-logit odds ratio 0.12, 95\% interval 0.07--0.22; Table~1, Figure~2). The mechanism is visible in the logs: members opened 3.5 tabs on average in the low block and 1.9 in the high block, and used 68 of the 90 seconds. The effect is produced by the clock we built into the simulation, so it shows that the manipulation works, not how strongly clinicians would respond to it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{../output/main/analysis/figure2_verification_conflicts.pdf}
+\caption{Share of conflicting cases in which the critical chart section was opened, by workload block and conflict direction (32 members, 32 cases per bar; 95\% Wilson intervals).}
+\end{figure}
+
+\textbf{H2 was not robustly supported.} Table~2 reports the mixed model. Compared with physicians in the low block, case managers (odds ratio 2.7, 95\% interval 1.3--5.7) and nurses (2.1, 1.0--4.5) had higher odds of appropriate reliance on conflicting cases, and social workers did not differ. The GEE omnibus test for role was borderline ($\chi^2(6)=11.9$, $p=.065$), and the role $\times$ workload interaction was null ($\chi^2(3)=0.6$, $p=.89$). The direction held in the second model (Table~3), but the strength did not.
+
+\begin{table}[H]
+\centering
+\caption{Mixed-effects logistic regression for appropriate reliance (32 members, 256 cases). Odds ratios with approximate 95\% intervals from variational Bayes. Random SDs: members 0.31, cases 2.35 (logit scale).}
+\input{../output/main/analysis/tables/table2.tex}
+\end{table}
+
+Congruence mattered less than we expected. Members accepted 67\% of congruent predictions, verified 23\%, and overrode 10\%. The overall appropriate-reliance rate was 73\% in both blocks, but the two blocks differed in kind. Under high workload, acceptance of congruent predictions rose from 53\% to 81\%, which is correct, and checking of conflicts fell from 94\% to 64\%, which is not. These shifts cancel, so an aggregate rate would not show the change; the separate indicators would. For RQ2, the verification rate in conflicting cases (79\% overall) and the accept and override rates by role are computable from the logs. Completeness of inputs and patient outcomes cannot be simulated.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../output/main/analysis/figure1_appropriate_reliance.pdf}
+\caption{Appropriate reliance by role and workload block (32 members per role; 32 cases per point; 95\% Wilson intervals).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Robustness: the same design with a second model (Qwen2.5-7B-Instruct, 256 cases). Entries are the main model (Mistral) and the second model (Qwen).}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Mistral-Small-3.2-24B & Qwen2.5-7B \\
+\midrule
+H1: high-workload odds ratio, checking conflicts (95\% interval) & 0.12 (0.07--0.22) & 0.07 (0.04--0.13) \\
+H1: paired Wilcoxon, member-level checking & $p=.001$ & $p<.001$ \\
+H2: role omnibus test (GEE, $\chi^2(6)$) & 11.9, $p=.065$ & 24.0, $p=.001$ \\
+H2: role $\times$ workload interaction ($\chi^2(3)$) & 0.6, $p=.89$ & 4.6, $p=.20$ \\
+Appropriate reliance, overall & 73\% & 56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparison with previous work and expectations}
+
+Our H1 result agrees with \citet{goddard2012}, who found that time pressure and workload increase over-reliance on decision support. \citet{gaube2021} showed that inaccurate advice lowered physicians' accuracy regardless of label; our design did not vary the label, and our prediction-congruence effect was small. Our role contrasts are weaker than the expertise and role differences reported by \citet{finkelstein2024}, which were based on interviews. Our study adds what those studies lacked: a measured decision for each case, with workload varied within person.
+
+We expected the verification drop under pressure (confirmed) and some role differences (not robust). Two findings were unexpected. First, members rejected many correct predictions, often by choosing \emph{verify}, a cautious default that the proposal's scoring treats as inappropriate. Second, the pilot showed that wording alone changed decisions. In a first version the prediction read ``NO (score 0.14 on a 0--1 scale)'', and members misread it; stating the direction and the probability explicitly fixed the problem. Real clinicians would see prediction text in the same way, so interface wording is a design variable in its own right.
+
+\section{Changes from the proposal}
+
+(1) Simulated members replaced 32 clinicians; no IRB approval or clinician recruitment took place. (2) Clinician-defined criteria were replaced by author-defined criteria in the case bank. (3) Each block has one over-optimistic and one over-pessimistic conflict; the proposal did not specify direction. (4) Time-out defaults and the 30-second page cost are our choices. (5) After a 4-member pilot we changed the prediction wording and the choice definitions, accepted a lenient reply format, and switched from a 7B model to the 24B model. Pilot results are not analysed. (6) Analysis is in Python with statsmodels, not R Markdown.
+
+\section{Team collaboration}
+
+\textbf{[TEAM TO COMPLETE: division of work among Runguo Li, Haijing Wu, Zijing Wu, and Miaochan Zhou for the simulation design, case writing, analysis, and writing. The implementation and analysis in this report were carried out with AI assistance; see the AI disclosure below.]}
+
+\section{Future work and conclusion}
+
+With more time we would recruit clinicians and run the same protocol, with the scenarios reviewed by a case manager, a hospitalist, a nurse, and a social worker, as the proposal specified. We would also test the indicators on routine EHR audit logs, add more models, and examine whether the verification-rate indicator needs site-specific thresholds, because the role effects changed between models. The protocol and the logging code can carry over directly.
+
+Our simulation supports one conclusion: under a time limit, team members checked conflicting predictions less, and the aggregate reliance rate hid this change because it was offset by more acceptance of correct predictions. This is a reason to monitor reliance by case type rather than as a single rate. It is not evidence about how clinicians behave.
+
+\section*{AI disclosure}
+
+Claude (Anthropic, Claude Code, Claude Opus) assisted with designing and implementing the simulator and analysis code, running the experiments on the Yokota cluster, and drafting this report. The simulated team members are the language models named above. The case bank, the design decisions, and the interpretation are the team's responsibility, and all team members reviewed the final text. [TEAM TO CONFIRM this statement before submission.]
+
+\begin{thebibliography}{99}
+
+\bibitem[Arndt et~al.(2017)]{arndt2017}
+Arndt, B. G., Beasley, J. W., Watkinson, M. D., Temte, J. L., Tuan, W.-J., Sinsky, C. A., \& Gilchrist, V. J. (2017). Tethered to the EHR: Primary care physician workload assessment using EHR event log data and time-motion observations. \emph{Annals of Family Medicine, 15}(5), 419--426. https://doi.org/10.1370/afm.2121
+
+\bibitem[Bolker et~al.(2009)]{bolker2009}
+Bolker, B. M., Brooks, M. E., Clark, C. J., Geange, S. W., Poulsen, J. R., Stevens, M. H. H., \& White, J.-S. S. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. \emph{Trends in Ecology \& Evolution, 24}(3), 127--135. https://doi.org/10.1016/j.tree.2008.10.008
+
+\bibitem[Finkelstein et~al.(2024)]{finkelstein2024}
+Finkelstein, J., Gabriel, A., Schmer, S., Truong, T.-T., \& Dunn, A. (2024). Identifying facilitators and barriers to implementation of AI-assisted clinical decision support in an electronic health record system. \emph{Journal of Medical Systems, 48}, Article 89. https://doi.org/10.1007/s10916-024-02104-9
+
+\bibitem[Gaube et~al.(2021)]{gaube2021}
+Gaube, S., Suresh, H., Raue, M., Merritt, A., Berkowitz, S. J., Lermer, E., Coughlin, J. F., Guttag, J. V., Colak, E., \& Ghassemi, M. (2021). Do as AI say: Susceptibility in deployment of clinical decision-aids. \emph{npj Digital Medicine, 4}, Article 31. https://doi.org/10.1038/s41746-021-00385-9
+
+\bibitem[Goddard et~al.(2012)]{goddard2012}
+Goddard, K., Roudsari, A., \& Wyatt, J. C. (2012). Automation bias: A systematic review of frequency, effect mediators, and mitigators. \emph{Journal of the American Medical Informatics Association, 19}(1), 121--127. https://doi.org/10.1136/amiajnl-2011-000089
+
+\bibitem[Kwon et~al.(2023)]{kwon2023}
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., \& Stoica, I. (2023). Efficient memory management for large language model serving with PagedAttention. In \emph{Proceedings of the 29th Symposium on Operating Systems Principles} (pp. 611--626). ACM. https://doi.org/10.1145/3600006.3613165
+
+\bibitem[Liang \& Zeger(1986)]{liang1986}
+Liang, K.-Y., \& Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. \emph{Biometrika, 73}(1), 13--22. https://doi.org/10.1093/biomet/73.1.13
+
+\bibitem[Mistral AI(2025)]{mistral2025}
+Mistral AI. (2025). \emph{Mistral-Small-3.2-24B-Instruct-2506} [Large language model]. Hugging Face. https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+
+\bibitem[Meeks et~al.(2014)]{meeks2014}
+Meeks, D. W., Smith, M. W., Taylor, L., Sittig, D. F., Scott, J. M., \& Singh, H. (2014). An analysis of electronic health record-related patient safety concerns. \emph{Journal of the American Medical Informatics Association, 21}(6), 1053--1059. https://doi.org/10.1136/amiajnl-2013-002578
+
+\bibitem[Obermeyer et~al.(2019)]{obermeyer2019}
+Obermeyer, Z., Powers, B., Vogeli, C., \& Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. \emph{Science, 366}(6464), 447--453. https://doi.org/10.1126/science.aax2342
+
+\bibitem[Seabold \& Perktold(2010)]{seabold2010}
+Seabold, S., \& Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. In \emph{Proceedings of the 9th Python in Science Conference}. https://doi.org/10.25080/Majora-92bf1922-011
+
+\bibitem[Sittig \& Singh(2010)]{sittig2010}
+Sittig, D. F., \& Singh, H. (2010). A new sociotechnical model for studying health information technology in complex adaptive healthcare systems. \emph{Quality and Safety in Health Care, 19}(Suppl. 3), i68--i74. https://doi.org/10.1136/qshc.2010.042085
+
+\bibitem[van Offenbeek et~al.(2024)]{vanoffenbeek2024}
+van Offenbeek, M. A. G., Vos, J. F. J., van den Hooff, B., \& Boonstra, A. (2024). When workarounds aggravate misfits in the use of electronic health record systems. \emph{Information Systems Journal, 34}(2), 293--326. https://doi.org/10.1111/isj.12478
+
+\end{thebibliography}
+
+\end{document}
