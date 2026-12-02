@@ -9,7 +9,7 @@
 # Usage (login node, project folder):
 #   ybatch scripts/yokota/run_suite.sh -- smoke
 #   ybatch scripts/yokota/run_suite.sh -- mistral
-#YBATCH -r a100_1
+#YBATCH -r dgx-b200_1
 #SBATCH -N 1
 #SBATCH -J is504-suite
 #SBATCH --time=03:00:00
