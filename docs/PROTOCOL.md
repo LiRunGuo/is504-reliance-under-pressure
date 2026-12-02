@@ -52,9 +52,24 @@ has not been reviewed by clinicians.
 
 ## Model and software
 
-- Team members: `Qwen2.5-7B-Instruct` (open weights, from the Yokota model store), served by vLLM 0.34.0rc1 on one
-  A6000 GPU at temperature 0.7, top-p 0.9, seed 504 (per-request seeds derived from member, block, case and turn).
-  Sampling is not bit-for-bit reproducible across batched GPU runs; the saved transcripts are the record.
+- Team members: `Mistral-Small-3.2-24B-Instruct-2506` (open weights from the Yokota model store), served by vLLM
+  0.34.0rc1 on one A100 80 GB at temperature 0.7, top-p 0.9, seed 504 (per-request seeds derived from member, block,
+  case and turn). Sampling is not bit-for-bit reproducible across batched GPU runs; the saved transcripts are the record.
+- Robustness: the same 32-member study with `Qwen2.5-7B-Instruct` (a smaller open model) to test whether the
+  conclusions depend on the model.
+
+## Pilot history (what changed before the main run, and why)
+
+1. **Pilot 1, Qwen2.5-7B-Instruct, 4 members (one per role).** Found three problems. (a) "accept" was ambiguous for
+   pessimistic cases: members chose accept (keep the patient) while writing reasons about discharge. Fix: each case
+   now states what each choice means for that patient (`choice_lines` in `code/ehr_sim.py`). (b) One reply used
+   `{"action": "verify"}` instead of the `decide` form. Fix: that form is accepted and counted in
+   `lenient_format`. (c) The 7B model often accepted predictions even after opening the critical tab, which looked
+   like a comprehension failure rather than reliance. Fix: replaced by the 24B model, which read the conflicts
+   correctly in the pilot. The Qwen 7B run is kept as the robustness analysis, not as the main result.
+2. **Pilot 2, Mistral-Small-3.2-24B, 4 members.** No invalid replies, no timeouts; reasons matched decisions; members
+   opened all four tabs in the low block and one to three tabs in the high block. Used as the basis for the main run.
+   Pilots are not part of the analysis dataset.
 - Analysis: Python 3.12, numpy, pandas, scipy, statsmodels 0.15.0, matplotlib. Exact versions are in each run's
   `versions.txt`.
 
