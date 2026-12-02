@@ -76,8 +76,7 @@ def main():
     cases = load_cases()
     # A subset keeps every role represented (--members 4 gives one member per role for a pilot).
     per_role = max(1, args.members // len(config.ROLES))
-    members = [m for role in config.ROLES
-               for m in [x for x in make_members() if x["role"] == role][:per_role]]
+    members = make_members(n_per_role=per_role)   # 8 per role = the main study; 24 per role = 96 members
     print(f"[{time.strftime('%H:%M:%S')}] {len(members)} members, {len(cases)} cases, model {args.model}, "
           f"server {args.base_url}", flush=True)
 
@@ -116,13 +115,15 @@ def main():
     meta = {
         "model": args.model, "weights": os.environ.get("IS504_WEIGHTS", ""),
         "base_url": args.base_url, "git_rev": git_rev(),
-        "members": len(members), "cases": n,
+        "members": len(members), "members_per_role": per_role, "cases": n,
+        "seed": config.SEED, "persona": config.PERSONA, "high_mode": config.HIGH_MODE,
         "invalid": sum(r["decision_raw"] == "invalid" for r in all_records),
         "timeouts": sum(r["decision_raw"] == "timeout" for r in all_records),
         "turn_caps": sum(r["decision_raw"] == "turn_cap" for r in all_records),
         "lenient_format": sum(r["lenient_format"] == 1 for r in all_records),
         "settings": {k: getattr(config, k) for k in ["SEED", "HIGH_CASE_LIMIT_S", "TAB_COST_S", "PAGE_COST_S",
-                                                    "MAX_ACTIONS", "TEMPERATURE", "TOP_P", "MAX_TOKENS"]},
+                                                    "MAX_ACTIONS", "TEMPERATURE", "TOP_P", "MAX_TOKENS",
+                                                    "PERSONA", "HIGH_MODE", "TAB_BUDGET"]},
         "elapsed_s": round(time.time() - t0, 1),
     }
     with open(args.out / "run_meta.json", "w", encoding="utf-8") as f:

@@ -137,5 +137,39 @@ class TestCaseLoop(unittest.TestCase):
         self.assertEqual(rec["decision"], "accept")
 
 
+class TestAblations(unittest.TestCase):
+    def test_budget_mode_has_no_clock_and_caps_sections(self):
+        env = CaseEnv(CONFLICT, "high", mode="budget")
+        self.assertIsNone(env.limit)                       # no time limit in budget mode
+        self.assertEqual(env.elapsed, 0)                   # no page or tab costs
+        self.assertEqual(env.can_open("notes"), (True, ""))
+        env.open_tab("notes")
+        self.assertEqual(env.can_open("labs"), (True, ""))
+        env.open_tab("labs")
+        self.assertEqual(env.can_open("orders"), (False, "budget"))   # third section refused
+        self.assertIn("still open for this patient: 0", env.clock_line())
+
+    def test_clock_mode_unchanged(self):
+        env = CaseEnv(CONFLICT, "high", mode="clock")
+        self.assertEqual(env.limit, 90)
+        self.assertEqual(env.elapsed, 30)                  # page cost
+        env_low = CaseEnv(CONFLICT, "low", mode="budget")  # the budget only applies to the high block
+        self.assertIsNone(env_low.limit)
+        self.assertFalse(env_low.budget_mode)
+        self.assertEqual(env_low.can_open("notes"), (True, ""))
+
+    def test_neutral_persona_has_no_role_text(self):
+        for role in ["case_manager", "social_worker", "nurse", "physician"]:
+            member = dict(MEMBER, role=role, experience_years=7)
+            text = agents.system_prompt(member, persona="neutral")
+            self.assertNotIn("case manager", text.lower())
+            self.assertNotIn("social worker", text.lower())
+            self.assertNotIn("nurse", text.lower())
+            self.assertNotIn("physician", text.lower())
+            self.assertIn("7 years of experience", text)
+        role_text = agents.system_prompt(dict(MEMBER, role="nurse"), persona="role")
+        self.assertIn("registered nurse", role_text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

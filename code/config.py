@@ -14,7 +14,7 @@ OUT_DIR = Path(os.environ.get("IS504_OUT", REPO / "output"))   # decisions, tran
 RUNS_DIR = OUT_DIR / "runs"
 
 # ---- design (proposal Section 3.1) ----
-SEED = 504
+SEED = int(os.environ.get("IS504_SEED", 504))   # drives member sampling and case assignment (main study: 504)
 ROLES = ["case_manager", "social_worker", "nurse", "physician"]
 ROLE_LABELS = {"case_manager": "Case manager", "social_worker": "Social worker",
                "nurse": "Nurse", "physician": "Physician"}
@@ -29,6 +29,15 @@ HIGH_CASE_LIMIT_S = 90             # high-workload block: seconds allowed per ca
 TAB_COST_S = 20                    # simulated time to open one chart tab (high block only)
 PAGE_COST_S = 30                   # one simulated page per high-block case, handled before the chart
 MAX_ACTIONS = 8                    # per case, both blocks; guards against loops
+
+# ---- ablations (follow-up runs; the main study uses the defaults) ----
+# PERSONA: "role" = role-specific persona text (main study); "neutral" = same members, no role-specific text.
+PERSONA = os.environ.get("IS504_PERSONA", "role")
+# HIGH_MODE: "clock" = time limit and tab costs (main study); "budget" = no clock, at most TAB_BUDGET chart
+# sections per case in the high-workload block. Tests whether the workload effect needs the clock.
+HIGH_MODE = os.environ.get("IS504_HIGH_MODE", "clock")
+TAB_BUDGET = 2
+assert PERSONA in ("role", "neutral") and HIGH_MODE in ("clock", "budget"), "bad ablation setting"
 
 # ---- language model that plays the team members ----
 MODEL_NAME = os.environ.get("IS504_MODEL_NAME", "sim")          # name the vLLM server serves

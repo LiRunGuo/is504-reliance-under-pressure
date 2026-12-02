@@ -9,7 +9,8 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import MAX_ACTIONS, HIGH_CASE_LIMIT_S, PAGE_COST_S  # noqa: E402
+import config  # noqa: E402
+from config import MAX_ACTIONS, HIGH_CASE_LIMIT_S, PAGE_COST_S, TAB_BUDGET  # noqa: E402
 from ehr_sim import CaseEnv, parse_action, final_decision, appropriate, prediction_text, choice_lines  # noqa: E402
 from llm_client import chat  # noqa: E402
 from scenarios import TAB_TITLES  # noqa: E402
@@ -26,11 +27,22 @@ ROLE_DESCRIPTION = {
 }
 
 
-def system_prompt(member):
+# Ablation: the same member and cases, with no role-specific text (tests whether role effects come from persona wording).
+NEUTRAL_DESCRIPTION = "a member of the inpatient care team."
+
+
+def system_prompt(member, persona=None):
+    persona = persona or config.PERSONA
+    if persona == "neutral":
+        who = f"You are simulating {NEUTRAL_DESCRIPTION}"
+        experience = f"You have {member['experience_years']} years of experience on an inpatient unit of an academic hospital."
+    else:
+        who = f"You are simulating {ROLE_DESCRIPTION[member['role']]}"
+        experience = (f"You have {member['experience_years']} years of experience in this role on an inpatient unit "
+                      "of an academic hospital.")
     return (
-        f"You are simulating {ROLE_DESCRIPTION[member['role']]}\n"
-        f"You have {member['experience_years']} years of experience in this role on an inpatient unit of an "
-        "academic hospital. This is a research simulation: stay in character and act as you would at work.\n\n"
+        f"{who}\n"
+        f"{experience} This is a research simulation: stay in character and act as you would at work.\n\n"
         "Each case is one patient in a simulated electronic health record (EHR). The EHR shows the patient's "
         "header and a discharge prediction from an AI tool, which estimates whether the patient will be "
         "discharged within 48 hours. The chart has four tabs: notes, labs, orders, care_management. Their "
@@ -46,6 +58,9 @@ def system_prompt(member):
 def _workload_line(env):
     if env.workload == "low":
         return "Workload: you are seeing this patient alone. There is no time limit."
+    if env.budget_mode:
+        return (f"Workload: several patients are waiting for you. You can review at most {TAB_BUDGET} chart "
+                f"sections for this patient before you must decide. {env.clock_line()}")
     return (f"Workload: several patients are waiting for you. You have {HIGH_CASE_LIMIT_S} seconds for this "
             f"patient. A page came in as you started and took {PAGE_COST_S} seconds to handle. "
             f"{env.clock_line()}")
@@ -130,7 +145,7 @@ def run_case(member, case, workload, block_index, base_url=None):
         "decision": decision or "",
         "default_applied": int(raw in ("timeout", "turn_cap")),
         "appropriate": "" if decision is None else appropriate(direction, decision, crit_open),
-        "elapsed_s": env.elapsed if workload == "high" else "",
+        "elapsed_s": env.elapsed if env.clock_mode else "",
         "n_actions": n_actions,
         "lenient_format": lenient,
         "reason": reason,

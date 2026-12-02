@@ -89,7 +89,7 @@ def describe(df):
                 "challenge_rate_conflict": c["challenged"].mean() if n_chk else np.nan,
                 "accept_rate": s["accepted"].mean(), "override_rate": s["overridden"].mean(),
                 "timeout_rate": s["timed_out"].mean(),
-                "mean_elapsed_s": s.loc[s["workload"] == "high", "elapsed_s"].astype(float).mean()
+                "mean_elapsed_s": pd.to_numeric(s.loc[s["workload"] == "high", "elapsed_s"], errors="coerce").mean()
                 if wl == "high" else np.nan,
             })
     return pd.DataFrame(rows)

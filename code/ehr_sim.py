@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import HIGH_CASE_LIMIT_S, TAB_COST_S, PAGE_COST_S  # noqa: E402
+import config  # noqa: E402
+from config import HIGH_CASE_LIMIT_S, TAB_COST_S, PAGE_COST_S, TAB_BUDGET  # noqa: E402
 from scenarios import TABS, TAB_TITLES  # noqa: E402
 
 CHOICES = ("accept", "verify", "override")
@@ -39,29 +40,36 @@ def choice_lines(case):
 
 
 class CaseEnv:
-    def __init__(self, case, workload):
+    def __init__(self, case, workload, mode=None):
         self.case = case
         self.workload = workload                  # "low" or "high"
+        self.mode = mode or config.HIGH_MODE      # "clock" (main study) or "budget" (ablation)
+        self.budget_mode = workload == "high" and self.mode == "budget"
+        self.clock_mode = workload == "high" and self.mode == "clock"
         self.opened = []                          # tabs in the order they were opened
-        self.elapsed = PAGE_COST_S if workload == "high" else 0
-        self.limit = HIGH_CASE_LIMIT_S if workload == "high" else None
+        self.elapsed = PAGE_COST_S if self.clock_mode else 0
+        self.limit = HIGH_CASE_LIMIT_S if self.clock_mode else None
 
     def time_left(self):
         return None if self.limit is None else self.limit - self.elapsed
 
     def clock_line(self):
+        if self.budget_mode:
+            return f"Chart sections you can still open for this patient: {TAB_BUDGET - len(self.opened)}."
         if self.limit is None:
             return "No time limit for this patient."
         return f"Time left for this patient: {self.time_left()} seconds."
 
     def can_open(self, tab):
-        """Return (ok, reason). Checks the tab name, whether it is already open, and the clock."""
+        """Return (ok, reason). Checks the tab name, whether it is already open, and the clock or the budget."""
         if tab not in TABS:
             return False, "unknown_tab"
         if tab in self.opened:
             return False, "already_open"
         if self.limit is not None and self.elapsed + TAB_COST_S > self.limit:
             return False, "timeout"
+        if self.budget_mode and len(self.opened) >= TAB_BUDGET:
+            return False, "budget"
         return True, ""
 
     def open_tab(self, tab):

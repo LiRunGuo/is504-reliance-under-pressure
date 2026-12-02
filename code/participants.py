@@ -16,14 +16,14 @@ from config import (ROLES, N_PER_ROLE, SEED, CONGRUENT_PER_BLOCK,  # noqa: E402
 from scenarios import load_cases, by_direction  # noqa: E402
 
 
-def make_members(seed=SEED):
+def make_members(seed=SEED, n_per_role=N_PER_ROLE):
     members = []
     n = 0
     for role in ROLES:
         rng = random.Random(f"{seed}-{role}")
-        orders = ["low_first", "high_first"] * (N_PER_ROLE // 2)
+        orders = ["low_first", "high_first"] * (n_per_role // 2)
         rng.shuffle(orders)
-        for k in range(N_PER_ROLE):
+        for k in range(n_per_role):
             n += 1
             members.append({
                 "participant_id": f"TM{n:02d}",
