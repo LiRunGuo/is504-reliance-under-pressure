@@ -53,8 +53,11 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
   python -c "import numpy, pandas, scipy, statsmodels, matplotlib as m; print('numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'statsmodels', statsmodels.__version__, 'matplotlib', m.__version__)"
 } > "$LOGDIR/versions.txt" 2>&1
 
+# TRITON_ATTN: on the B200 the default FlashInfer attention kernels were missing from this vLLM build
+# ("no kernel image is available for execution on the device", job 162757). Triton attention runs everywhere.
 "$IS504_VLLM_ENV/bin/vllm" serve "$MODEL_DIR" --served-model-name sim --port "$PORT" \
-  --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 "${FORMAT_ARGS[@]}" > "$LOGDIR/vllm.log" 2>&1 &
+  --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 --attention-backend TRITON_ATTN \
+  "${FORMAT_ARGS[@]}" > "$LOGDIR/vllm.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
 

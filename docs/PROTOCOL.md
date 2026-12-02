@@ -91,6 +91,30 @@ has not been reviewed by clinicians.
 - Analysis: Python 3.12, numpy, pandas, scipy, statsmodels 0.15.0, matplotlib. Exact versions are in each run's
   `versions.txt`.
 
+## Follow-up runs (after the main study)
+
+These runs were added after the main study without changing its settings. Each run's `run_meta.json` records its
+member count, seed, persona setting and workload mode (`IS504_SEED`, `IS504_PERSONA`, `IS504_HIGH_MODE`). The
+suite is `scripts/yokota/run_suite.sh`; `code/compare_runs.py` puts the runs side by side.
+
+| Run | Members | Change from the main study | Question |
+|---|---|---|---|
+| `mistral96` | 96 (24 per role) | none (seed 504) | more simulated members, for a more precise role test |
+| `mistral96_neutral` | 96 | no role-specific persona text (same experience sampling) | do role effects come from the persona wording? |
+| `mistral96_budget` | 96 | high workload has no clock; at most two chart sections per case | does the workload effect need the time limit, or only the reduced access to tabs? |
+| `mistral32_seed505`, `_506`, `_507` | 32 each | different seeds: other personas, block orders and case assignments | how much do H1 and H2 vary across simulated populations? |
+| `llama96` | 96 | model: Llama-3.1-8B-Instruct | does the result hold in a third model family? |
+| `qwen96` | 96 | model: Qwen2.5-7B-Instruct | second model at the same size as the Mistral runs |
+
+Serving note. The follow-up runs use the B200 node (`dgx-b200_1`) and vLLM's Triton attention backend (`--attention-backend TRITON_ATTN`), because the default FlashInfer kernels were not built for this GPU. Sampling settings and the seed are unchanged. The main study ran on an A100 with the default backend, so small numerical differences are possible; the follow-up runs are compared with each other and with the main study only as a check.
+
+Notes. (a) The primary scoring rule is the proposal's: accepting is appropriate on congruent cases. The variant
+that counts verify as appropriate is a sensitivity analysis added after the main run and is reported beside it.
+(b) In the budget runs the high block has no time limit, so a member who runs out of sections must decide. A member
+who keeps trying to open sections reaches the action cap and is recorded as `turn_cap` (counted as accept, as for
+time-outs). (c) Neither the budget nor the neutral-persona condition is a claim about real clinicians; they test how
+the simulated behavior depends on the workload mechanism and on the persona wording.
+
 ## Limitations that the report must state
 
 1. Simulated members are language-model role-plays, not clinicians. Results describe this model under this prompt,
