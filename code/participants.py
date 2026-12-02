@@ -21,7 +21,7 @@ def make_members(seed=SEED, n_per_role=N_PER_ROLE):
     n = 0
     for role in ROLES:
         rng = random.Random(f"{seed}-{role}")
-        orders = ["low_first", "high_first"] * (n_per_role // 2)
+        orders = (["low_first", "high_first"] * ((n_per_role + 1) // 2))[:n_per_role]   # balanced for any n
         rng.shuffle(orders)
         for k in range(n_per_role):
             n += 1
