@@ -61,7 +61,7 @@ def run_case(member, case, workload, block_index, base_url=None):
     messages = [{"role": "system", "content": system_prompt(member)},
                 {"role": "user", "content": (
                     f"Patient: {case['header']}\n"
-                    f"Discharge prediction (EHR-integrated): {prediction_text(case)}\n"
+                    f"EHR-integrated discharge prediction: {prediction_text(case)}.\n"
                     f"Chart tabs not yet opened: notes, labs, orders, care_management.\n"
                     f"{_workload_line(env)}\n"
                     f"Choices for this patient:\n{choice_lines(case)}\n"

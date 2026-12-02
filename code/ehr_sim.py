@@ -17,8 +17,11 @@ CHOICES = ("accept", "verify", "override")
 
 
 def prediction_text(case):
-    yes = "YES" if case["predicted_discharge"] else "NO"
-    return f"Discharge within 48 hours: {yes} (score {case['score']:.2f} on a 0-1 scale)"
+    """The tool's output, stated so that its direction and the number are unambiguous. (Version 1 read
+    'Discharge within 48 hours: NO (score 0.14 on a 0-1 scale)', which a pilot showed was misread; see PROTOCOL.md.)"""
+    will = "WILL" if case["predicted_discharge"] else "WILL NOT"
+    return (f"The tool predicts that this patient {will} be discharged within 48 hours "
+            f"(estimated probability of discharge within 48 hours: {case['score']:.2f})")
 
 
 def choice_lines(case):

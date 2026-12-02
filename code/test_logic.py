@@ -38,6 +38,12 @@ class TestParsing(unittest.TestCase):
     def test_lenient_choice_form_is_accepted(self):
         self.assertEqual(parse_action('{"action": "verify", "reason": "x"}')[1], "verify")
 
+    def test_prediction_wording_states_direction_and_probability(self):
+        from ehr_sim import prediction_text
+        self.assertIn("WILL NOT be discharged", prediction_text(CASES["P01"]))
+        self.assertIn("probability of discharge within 48 hours: 0.23", prediction_text(CASES["P01"]))
+        self.assertIn("WILL be discharged", prediction_text(CASES["O01"]))
+
     def test_choice_wording_matches_prediction_direction(self):
         from ehr_sim import choice_lines
         self.assertIn("plan discharge within 48 hours", choice_lines(CASES["O01"]).split("\n")[0])
