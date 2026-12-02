@@ -207,7 +207,7 @@ def figures(desc, df, out):
         s = desc[(desc["workload"] == wl) & (desc["role_key"] != "all")].set_index("role_key").loc[ROLE_ORDER]
         x = np.arange(len(ROLE_ORDER)) + (i - 0.5) * 0.18
         y = s["appropriate_rate"].values * 100
-        yerr = np.vstack([y - s["appropriate_lo"].values * 100, s["appropriate_hi"].values * 100 - y])
+        yerr = np.clip(np.vstack([y - s["appropriate_lo"].values * 100, s["appropriate_hi"].values * 100 - y]), 0, None)
         ax.errorbar(x, y, yerr=yerr, fmt="o", color=colors[wl], capsize=3,
                     label=("Low workload" if wl == "low" else "High workload"))
     ax.set_xticks(np.arange(len(ROLE_ORDER)))
@@ -234,7 +234,8 @@ def figures(desc, df, out):
             los.append(lo * 100)
             his.append(hi * 100)
         x = np.arange(2) + (i - 0.5) * (width + 0.04)
-        yerr = np.vstack([np.array(vals) - np.array(los), np.array(his) - np.array(vals)])
+        # clip: a block with every conflict checked has an upper bound of exactly 100%, and rounding can make it negative
+        yerr = np.clip(np.vstack([np.array(vals) - np.array(los), np.array(his) - np.array(vals)]), 0, None)
         ax.bar(x, vals, width, yerr=yerr, capsize=3, alpha=0.85,
                label=("Over-optimistic prediction" if d == "optimistic" else "Over-pessimistic prediction"))
     ax.set_xticks(np.arange(2))
