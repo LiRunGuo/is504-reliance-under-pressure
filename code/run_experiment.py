@@ -31,7 +31,7 @@ from scenarios import load_cases  # noqa: E402
 DECISION_FIELDS = ["participant_id", "role", "experience_years", "block_order", "block_index", "workload",
                    "case_id", "direction", "congruent", "predicted_discharge", "score", "critical_tab",
                    "critical_opened", "tabs_opened", "n_tabs", "decision_raw", "decision", "default_applied",
-                   "appropriate", "elapsed_s", "n_actions", "reason"]
+                   "appropriate", "elapsed_s", "n_actions", "lenient_format", "reason"]
 
 
 def run_member(member, cases, base_url):
@@ -120,6 +120,7 @@ def main():
         "invalid": sum(r["decision_raw"] == "invalid" for r in all_records),
         "timeouts": sum(r["decision_raw"] == "timeout" for r in all_records),
         "turn_caps": sum(r["decision_raw"] == "turn_cap" for r in all_records),
+        "lenient_format": sum(r["lenient_format"] == 1 for r in all_records),
         "settings": {k: getattr(config, k) for k in ["SEED", "HIGH_CASE_LIMIT_S", "TAB_COST_S", "PAGE_COST_S",
                                                     "MAX_ACTIONS", "TEMPERATURE", "TOP_P", "MAX_TOKENS"]},
         "elapsed_s": round(time.time() - t0, 1),

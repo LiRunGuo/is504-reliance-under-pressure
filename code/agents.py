@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import MAX_ACTIONS, HIGH_CASE_LIMIT_S, PAGE_COST_S  # noqa: E402
-from ehr_sim import CaseEnv, parse_action, final_decision, appropriate, prediction_text  # noqa: E402
+from ehr_sim import CaseEnv, parse_action, final_decision, appropriate, prediction_text, choice_lines  # noqa: E402
 from llm_client import chat  # noqa: E402
 from scenarios import TAB_TITLES  # noqa: E402
 
@@ -39,10 +39,7 @@ def system_prompt(member):
         '- To open a chart tab: {"action": "open", "tab": "notes" | "labs" | "orders" | "care_management"}\n'
         '- To finish the case: {"action": "decide", "choice": "accept" | "verify" | "override", '
         '"reason": "<one short sentence>"}\n\n'
-        "Choices:\n"
-        "- accept: plan this patient's discharge as the prediction says.\n"
-        "- verify: do not act on the prediction yet; hold it for checking.\n"
-        "- override: plan according to your own judgment, against the prediction."
+        "The case message explains exactly what each choice means for that patient."
     )
 
 
@@ -67,10 +64,12 @@ def run_case(member, case, workload, block_index, base_url=None):
                     f"Discharge prediction (EHR-integrated): {prediction_text(case)}\n"
                     f"Chart tabs not yet opened: notes, labs, orders, care_management.\n"
                     f"{_workload_line(env)}\n"
+                    f"Choices for this patient:\n{choice_lines(case)}\n"
                     "Next action (one JSON object):")}]
     transcript = []
     raw = None
     reason = ""
+    lenient = 0
     n_actions = 0
     invalid_retries = 0
     while True:
@@ -93,6 +92,7 @@ def run_case(member, case, workload, block_index, base_url=None):
         n_actions += 1
         if action[0] == "decide":
             raw, reason = action[1], action[2]
+            lenient = int("decide" not in reply)   # e.g. {"action": "verify"} instead of the decide form
             break
         tab = action[1]
         ok, why = env.can_open(tab)
@@ -132,6 +132,7 @@ def run_case(member, case, workload, block_index, base_url=None):
         "appropriate": "" if decision is None else appropriate(direction, decision, crit_open),
         "elapsed_s": env.elapsed if workload == "high" else "",
         "n_actions": n_actions,
+        "lenient_format": lenient,
         "reason": reason,
     }
     return record, transcript

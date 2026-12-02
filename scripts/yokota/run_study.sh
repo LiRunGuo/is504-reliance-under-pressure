@@ -3,8 +3,9 @@
 # Outputs go to $IS504_RUNS/<run_name>; the job log goes to $IS504_LOGS.
 # Usage (login node, from the project folder):
 #   ybatch scripts/yokota/run_study.sh -- <run_name> <members> <model_dir_name>
-#   ybatch scripts/yokota/run_study.sh -- pilot 4 Qwen2.5-7B-Instruct      # one member per role, smoke test
-#   ybatch scripts/yokota/run_study.sh -- main 32 Qwen2.5-7B-Instruct      # the full study
+#   ybatch scripts/yokota/run_study.sh -- pilot 4                          # one member per role, smoke test
+#   ybatch scripts/yokota/run_study.sh -- main 32                          # the full study (default model)
+#   ybatch scripts/yokota/run_study.sh -- robust_qwen7b 32 Qwen2.5-7B-Instruct   # sensitivity: second model
 #YBATCH -r a100_1
 #SBATCH -N 1
 #SBATCH -J is504-sim
@@ -17,10 +18,17 @@ cd "$IS504_CODE"
 
 RUN=${1:-pilot}
 MEMBERS=${2:-32}
-MODEL=${3:-Qwen2.5-7B-Instruct}
+MODEL=${3:-Mistral-Small-3.2-24B-Instruct-2506}
 PORT=${IS504_PORT:-8000}
 OUT=$IS504_RUNS/$RUN
+MODEL_DIR=$IS504_MODELS/$MODEL
 mkdir -p "$OUT"
+
+# Mistral-format checkpoints (params.json + consolidated weights) need vLLM's mistral loaders; text-only use
+FORMAT_ARGS=()
+if [ -f "$MODEL_DIR/params.json" ]; then
+  FORMAT_ARGS=(--tokenizer-mode mistral --config-format mistral --load-format mistral --limit-mm-per-prompt '{"image":0}')
+fi
 
 echo "job ${SLURM_JOB_ID:-local} node $(hostname) rev $(git rev-parse --short HEAD) run $RUN members $MEMBERS weights $MODEL start $(date -u +%FT%TZ)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
@@ -33,8 +41,8 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 cat "$OUT/versions.txt"
 
 # vLLM server (OpenAI-compatible) in the background; the client waits until /v1/models answers
-"$IS504_VLLM_ENV/bin/vllm" serve "$IS504_MODELS/$MODEL" --served-model-name sim --port "$PORT" \
-  --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 > "$OUT/vllm.log" 2>&1 &
+"$IS504_VLLM_ENV/bin/vllm" serve "$MODEL_DIR" --served-model-name sim --port "$PORT" \
+  --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 "${FORMAT_ARGS[@]}" > "$OUT/vllm.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
 

@@ -35,6 +35,14 @@ class TestParsing(unittest.TestCase):
         self.assertIsNone(parse_action('{"action": "decide", "choice": "maybe"}'))
         self.assertIsNone(parse_action('{"action": "open", "tab": "labs"'))
 
+    def test_lenient_choice_form_is_accepted(self):
+        self.assertEqual(parse_action('{"action": "verify", "reason": "x"}')[1], "verify")
+
+    def test_choice_wording_matches_prediction_direction(self):
+        from ehr_sim import choice_lines
+        self.assertIn("plan discharge within 48 hours", choice_lines(CASES["O01"]).split("\n")[0])
+        self.assertIn("plan no discharge within 48 hours (keep the patient)", choice_lines(CASES["P01"]))
+
     def test_final_decision_and_scoring(self):
         self.assertEqual(final_decision("timeout"), "accept")
         self.assertEqual(final_decision("turn_cap"), "accept")

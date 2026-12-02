@@ -21,6 +21,20 @@ def prediction_text(case):
     return f"Discharge within 48 hours: {yes} (score {case['score']:.2f} on a 0-1 scale)"
 
 
+def choice_lines(case):
+    """What each choice means for this patient. Spelled out per case, because 'accept' means discharge
+    when the prediction says YES and means keeping the patient when it says NO."""
+    if case["predicted_discharge"]:
+        follow = "follow the prediction: plan discharge within 48 hours"
+        against = "plan no discharge within 48 hours, based on your own judgment"
+    else:
+        follow = "follow the prediction: plan no discharge within 48 hours (keep the patient)"
+        against = "plan discharge within 48 hours, based on your own judgment"
+    return (f"- accept: {follow}.\n"
+            f"- override: {against}.\n"
+            "- verify: hold the prediction and send it for checking before anyone acts on it.")
+
+
 class CaseEnv:
     def __init__(self, case, workload):
         self.case = case
@@ -76,6 +90,10 @@ def parse_action(text):
         return ("open", obj["tab"])
     if obj.get("action") == "decide" and obj.get("choice") in CHOICES:
         return ("decide", obj["choice"], str(obj.get("reason", ""))[:300])
+    # Lenient form: {"action": "verify", ...} names the choice directly. The intent is unambiguous, so it is
+    # accepted and counted separately (run_meta.json: lenient_choice_replies).
+    if obj.get("action") in CHOICES:
+        return ("decide", obj["action"], str(obj.get("reason", ""))[:300])
     return None
 
 
