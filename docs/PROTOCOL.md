@@ -70,6 +70,24 @@ has not been reviewed by clinicians.
 2. **Pilot 2, Mistral-Small-3.2-24B, 4 members.** No invalid replies, no timeouts; reasons matched decisions; members
    opened all four tabs in the low block and one to three tabs in the high block. Used as the basis for the main run.
    Pilots are not part of the analysis dataset.
+3. **Full run v1 (32 members, earlier prediction wording), kept as `output/main_v1_wording/`.** Its congruent
+   "no discharge" cases showed reasons such as "AI prediction does not match clinical picture", so the prediction text
+   was restated as ``The tool predicts that this patient WILL / WILL NOT be discharged within 48 hours (estimated
+   probability of discharge within 48 hours: x)``. The change was made after reading the v1 transcripts and was not
+   a controlled comparison. It did **not** change the behaviour we were concerned about: members accepted 35% of
+   correct "no discharge" predictions in v1 and 33% in v2. Both runs give the same H1 odds ratio (0.11 vs 0.12) and
+   the same null role-by-workload interaction (p = .57 vs .89). v2 is the main run; v1 is reported as a robustness check.
+
+## Headline results of the final main run (v2)
+
+- H1 (checking under time pressure): supported. Checked conflicts 94% low vs 64% high; mixed-logit OR 0.12 (0.07–0.22);
+  paired Wilcoxon p < .001. The effect is produced by the clock and tab costs in `code/config.py`.
+- H2 (roles): not robustly supported. Mixed-model odds ratios for case managers 2.7 (1.3–5.7) and nurses 2.1 (1.0–4.5)
+  vs physicians; GEE omnibus p = .065; role × workload interaction p = .89. With Qwen2.5-7B the role omnibus test
+  was significant (p = .001), so the role pattern depends on the model.
+- Sensitivity: no cases closed by the time limit in the main run, so the no-time-out analysis equals the main analysis.
+  Counting a verify on a congruent case as appropriate gives 84% overall appropriate reliance and a high-workload
+  odds ratio of 0.50 (0.30–0.83).
 - Analysis: Python 3.12, numpy, pandas, scipy, statsmodels 0.15.0, matplotlib. Exact versions are in each run's
   `versions.txt`.
 

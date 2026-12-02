@@ -9,8 +9,8 @@
   "git_rev": "61fac25",
   "h2": {
     "random_sd": {
-      "member": 0.38928258523287795,
-      "case": 4.4545222711722685
+      "member": 0.3892842465114112,
+      "case": 4.454524218708929
     },
     "interaction_wald_chi2": 4.619361727772432,
     "interaction_p": 0.20188741316066525,
@@ -35,9 +35,9 @@
       "mean_diff_high_minus_low": -0.421875,
       "wilcoxon_p": 3.5946227245239307e-05
     },
-    "high_OR": 0.0672109746302159,
-    "high_OR_lo": 0.035615184877678834,
-    "high_OR_hi": 0.1268367727489931
+    "high_OR": 0.06721086800107533,
+    "high_OR_lo": 0.03561512166858681,
+    "high_OR_hi": 0.12683659540723438
   },
   "indicators": {
     "verification_rate_conflicts_overall": 0.7109375,
