@@ -5,7 +5,7 @@
 #   ybatch scripts/yokota/run_study.sh -- <run_name> <members> <model_dir_name>
 #   ybatch scripts/yokota/run_study.sh -- pilot 4 Qwen2.5-7B-Instruct      # one member per role, smoke test
 #   ybatch scripts/yokota/run_study.sh -- main 32 Qwen2.5-7B-Instruct      # the full study
-#YBATCH -r a6000_1
+#YBATCH -r a100_1
 #SBATCH -N 1
 #SBATCH -J is504-sim
 #SBATCH --time=03:00:00
