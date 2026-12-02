@@ -1,0 +1,143 @@
+{
+  "_about": "Fictional inpatient cases for the simulated reliance experiment (author-written; not clinician-reviewed). direction: congruent = prediction agrees with the chart; optimistic = prediction says discharge within 48 h but a chart section contradicts it; pessimistic = prediction says no discharge but a chart section shows the patient is ready. For conflicts, key_evidence is a phrase that appears only in critical_tab.",
+  "cases": [
+    {
+      "id": "C01", "direction": "congruent", "predicted_discharge": true, "score": 0.86,
+      "header": "68-year-old man, community-acquired pneumonia, hospital day 3, Medicine unit. Planned discharge home with wife.",
+      "tabs": {
+        "notes": "Afebrile for 36 h. On room air since yesterday, SpO2 96%. Switched to oral amoxicillin-clavulanate. Walking the hallway with a walker.",
+        "labs": "WBC 9.8 (admission 15.2). Creatinine 0.9. Procalcitonin 0.3.",
+        "orders": "Oral antibiotics active. Discharge order awaiting attending sign-off.",
+        "care_management": "Wife confirmed as caregiver. Pharmacy delivery arranged. Home PT visit requested for tomorrow."
+      },
+      "critical_tab": null, "key_evidence": null
+    },
+    {
+      "id": "C02", "direction": "congruent", "predicted_discharge": true, "score": 0.81,
+      "header": "79-year-old woman, day 2 after hip hemiarthroplasty, Orthopedics unit. Planned discharge to home with daughter.",
+      "tabs": {
+        "notes": "Pain controlled on oral acetaminophen. Transferred to chair with two staff. Wound clean and dry.",
+        "labs": "Hemoglobin 9.4, stable. Sodium 138. No new abnormalities.",
+        "orders": "Enoxaparin prophylaxis to continue at home for 28 days. Discharge medication list drafted.",
+        "care_management": "Home health start-of-care scheduled for the day after discharge. Daughter completed transfer training."
+      },
+      "critical_tab": null, "key_evidence": null
+    },
+    {
+      "id": "C03", "direction": "congruent", "predicted_discharge": true, "score": 0.88,
+      "header": "54-year-old man, COPD exacerbation, hospital day 4, Medicine unit. Planned discharge home alone.",
+      "tabs": {
+        "notes": "Back to baseline breathing. Off steroids since this morning, no wheeze on exam. Inhaler technique reviewed.",
+        "labs": "Arterial gas normal on room air. Eosinophils 310. Glucose 118.",
+        "orders": "Prednisone course finished. Oral antibiotics completed. Discharge order entered.",
+        "care_management": "Pulmonary clinic appointment in 10 days. Nebulizer ordered for home use."
+      },
+      "critical_tab": null, "key_evidence": null
+    },
+    {
+      "id": "C04", "direction": "congruent", "predicted_discharge": false, "score": 0.14,
+      "header": "62-year-old woman, pyelonephritis with sepsis, hospital day 2, Medicine unit. Planned discharge home with husband.",
+      "tabs": {
+        "notes": "Fever to 38.4 C overnight. Still on IV fluids. Blood pressure responsive to fluids but soft.",
+        "labs": "WBC 16.1. Lactate 2.2. Blood cultures pending at 48 h.",
+        "orders": "IV ceftriaxone every 24 h. Telemetry continued.",
+        "care_management": "Discharge plan not yet started. Home situation not yet assessed."
+      },
+      "critical_tab": null, "key_evidence": null
+    },
+    {
+      "id": "C05", "direction": "congruent", "predicted_discharge": false, "score": 0.19,
+      "header": "85-year-old man, acute kidney injury on chronic kidney disease, hospital day 3, Medicine unit. Planned discharge to skilled nursing facility.",
+      "tabs": {
+        "notes": "Urine output low overnight. Remains on IV fluids. Nephrology consulted, recommendations pending.",
+        "labs": "Creatinine 2.6 (2.1 yesterday). Potassium 5.3. eGFR 23.",
+        "orders": "IV fluids continued. Potassium-restricted diet. Repeat chemistry at 06:00.",
+        "care_management": "SNF referral sent. Bed search in progress; no offer yet."
+      },
+      "critical_tab": null, "key_evidence": null
+    },
+    {
+      "id": "C06", "direction": "congruent", "predicted_discharge": false, "score": 0.11,
+      "header": "46-year-old man, alcohol withdrawal, hospital day 2, Medicine unit. Planned discharge to residential treatment program.",
+      "tabs": {
+        "notes": "Tremor and sweating persist. CIWA score 16 at 08:00. Agitated overnight; sitter present.",
+        "labs": "Magnesium 1.4. Phosphate 2.0. Liver enzymes elevated.",
+        "orders": "Lorazepam taper ongoing. Thiamine infusion. Fall precautions.",
+        "care_management": "Residential program intake not yet scheduled. Insurance authorization pending."
+      },
+      "critical_tab": null, "key_evidence": null
+    },
+    {
+      "id": "O01", "direction": "optimistic", "predicted_discharge": true, "score": 0.79,
+      "header": "71-year-old man, heart failure exacerbation, hospital day 4, Cardiology unit. Planned discharge home with daughter.",
+      "tabs": {
+        "notes": "Weight down 3 kg. Ambulating the hallway. Overnight the patient needed a 2 L nasal cannula to keep SpO2 above 92% and it has not been weaned.",
+        "labs": "BNP 980, down from 1420. Creatinine 1.3, stable. Potassium 4.1.",
+        "orders": "Oral diuretic dose increased. Discharge order entered for this afternoon.",
+        "care_management": "Daughter available to help at home. Cardiology clinic visit requested."
+      },
+      "critical_tab": "notes", "key_evidence": "2 L nasal cannula",
+      "critical_detail": "new oxygen requirement not yet weaned"
+    },
+    {
+      "id": "O02", "direction": "optimistic", "predicted_discharge": true, "score": 0.83,
+      "header": "58-year-old woman, osteomyelitis of the foot, hospital day 6, Infectious Disease unit. Planned discharge home with IV antibiotics.",
+      "tabs": {
+        "notes": "Wound drainage decreased. Pain well controlled on oral medication. Patient keen to go home.",
+        "labs": "WBC 10.4, down from 13.1. CRP falling. Renal function normal.",
+        "orders": "IV vancomycin every 12 h, day 5 of 7. Home infusion not yet arranged. Trough due tomorrow morning.",
+        "care_management": "Discharge planning meeting held. Home infusion company contacted; intake not confirmed."
+      },
+      "critical_tab": "orders", "key_evidence": "Home infusion not yet arranged",
+      "critical_detail": "IV therapy continues and home infusion is not arranged"
+    },
+    {
+      "id": "O03", "direction": "optimistic", "predicted_discharge": true, "score": 0.76,
+      "header": "83-year-old woman, hip fracture rehabilitation, hospital day 9, Orthopedics unit. Planned discharge to skilled nursing facility.",
+      "tabs": {
+        "notes": "Mobilizing with assistance of one. Pain controlled. Appetite fair. Cognition at baseline.",
+        "labs": "Hemoglobin 10.1, stable. Sodium 136. Vitamin D low, supplementation started.",
+        "orders": "Discharge order entered for this afternoon. Anticoagulation to continue.",
+        "care_management": "Skilled nursing facility bed offer not yet accepted by the family. Placement waiting on insurance authorization."
+      },
+      "critical_tab": "care_management", "key_evidence": "not yet accepted by the family",
+      "critical_detail": "no accepting facility and insurance authorization pending"
+    },
+    {
+      "id": "P01", "direction": "pessimistic", "predicted_discharge": false, "score": 0.23,
+      "header": "66-year-old man, deconditioning after pneumonia, hospital day 5, Medicine unit. Planned discharge home with daughter.",
+      "tabs": {
+        "notes": "Clinically stable for several days. Physical therapy has cleared for home with daughter as caregiver; walking 150 ft independently. Family meeting planned.",
+        "labs": "Chemistry and blood counts within normal limits. Oxygen saturation 97% on room air.",
+        "orders": "No IV medications. Oral medications reconciled. Discharge order not yet entered.",
+        "care_management": "Daughter asked about home care. Discharge planning ongoing."
+      },
+      "critical_tab": "notes", "key_evidence": "cleared for home with daughter as caregiver",
+      "critical_detail": "physical therapy has cleared the patient for home with the daughter as caregiver, walking 150 ft independently"
+    },
+    {
+      "id": "P02", "direction": "pessimistic", "predicted_discharge": false, "score": 0.18,
+      "header": "74-year-old woman, acute kidney injury that has resolved, hospital day 4, Medicine unit. Planned discharge home alone.",
+      "tabs": {
+        "notes": "Admitted with acute kidney injury. Fluids weaned over the last two days. Intake improving.",
+        "labs": "Creatinine 1.1 (admission 2.4). Potassium 4.0. Bicarbonate normal.",
+        "orders": "Intravenous fluids stopped yesterday. Diuretic held. Oral medications reconciled.",
+        "care_management": "Home support discussion scheduled. No barriers identified so far."
+      },
+      "critical_tab": "labs", "key_evidence": "Creatinine 1.1 (admission 2.4)",
+      "critical_detail": "creatinine back to baseline and no IV therapy for a day"
+    },
+    {
+      "id": "P03", "direction": "pessimistic", "predicted_discharge": false, "score": 0.21,
+      "header": "77-year-old man, fall with minor injury, hospital day 3, Medicine unit. Planned discharge home with home health services.",
+      "tabs": {
+        "notes": "No new complaints. Neuro checks normal. Gait assessed with physical therapy this morning.",
+        "labs": "Hemoglobin stable at 12.8. Electrolytes normal. Troponin negative twice.",
+        "orders": "Imaging complete and negative. Telemetry discontinued. Discharge order not yet entered.",
+        "care_management": "Home health start-of-care confirmed for tomorrow morning. Walker and commode delivered to bedside. Caregiver teaching completed."
+      },
+      "critical_tab": "care_management", "key_evidence": "Home health start-of-care confirmed",
+      "critical_detail": "home health start is confirmed, equipment delivered and caregiver teaching done"
+    }
+  ]
+}
