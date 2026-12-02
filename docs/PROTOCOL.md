@@ -106,7 +106,7 @@ suite is `scripts/yokota/run_suite.sh`; `code/compare_runs.py` puts the runs sid
 | `llama96` | 96 | model: Llama-3.1-8B-Instruct | does the result hold in a third model family? |
 | `qwen96` | 96 | model: Qwen2.5-7B-Instruct | second model at the same size as the Mistral runs |
 
-Serving note. The follow-up runs use the B200 node (`dgx-b200_1`) and vLLM's Triton attention backend (`--attention-backend TRITON_ATTN`), because the default FlashInfer kernels were not built for this GPU. Sampling settings and the seed are unchanged. The main study ran on an A100 with the default backend, so small numerical differences are possible; the follow-up runs are compared with each other and with the main study only as a check.
+Serving. All follow-up runs use the A100 and vLLM's default attention backend, as the main study did. An earlier attempt used the B200 with Triton attention (`--attention-backend TRITON_ATTN`, needed because FlashInfer kernels were missing for that GPU). That attempt is kept as a check and is not used for the results: Llama-3.1-8B and Qwen2.5-7B repeatedly opened tabs that were already open instead of deciding, so cases ended at the action cap (or the clock) and were recorded as accept (102 action-cap cases and 35 to 36 timeouts out of 768 per model). The same Qwen design on the A100 with the current code had no such cases (`qwen32_a100`, 0 timeouts, 0 action-cap cases). The B200 runs are kept as `*_b200` directories, so the effect of the serving setup on Mistral can be compared.
 
 Notes. (a) The primary scoring rule is the proposal's: accepting is appropriate on congruent cases. The variant
 that counts verify as appropriate is a sensitivity analysis added after the main run and is reported beside it.

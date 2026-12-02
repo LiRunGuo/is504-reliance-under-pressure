@@ -9,7 +9,7 @@
 # Usage (login node, project folder):
 #   ybatch scripts/yokota/run_suite.sh -- smoke
 #   ybatch scripts/yokota/run_suite.sh -- mistral
-#YBATCH -r dgx-b200_1
+#YBATCH -r a100_1
 #SBATCH -N 1
 #SBATCH -J is504-suite
 #SBATCH --time=03:00:00
@@ -53,10 +53,10 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
   python -c "import numpy, pandas, scipy, statsmodels, matplotlib as m; print('numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'statsmodels', statsmodels.__version__, 'matplotlib', m.__version__)"
 } > "$LOGDIR/versions.txt" 2>&1
 
-# TRITON_ATTN: on the B200 the default FlashInfer attention kernels were missing from this vLLM build
-# ("no kernel image is available for execution on the device", job 162757). Triton attention runs everywhere.
+# Same serving setup as the main study (A100, default attention backend). Earlier B200 runs with Triton attention
+# showed a looping failure in Llama and Qwen; see docs/PROTOCOL.md.
 "$IS504_VLLM_ENV/bin/vllm" serve "$MODEL_DIR" --served-model-name sim --port "$PORT" \
-  --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 --attention-backend TRITON_ATTN \
+  --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 \
   "${FORMAT_ARGS[@]}" > "$LOGDIR/vllm.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
