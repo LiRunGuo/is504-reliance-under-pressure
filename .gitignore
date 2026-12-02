@@ -1,0 +1,21 @@
+.DS_Store
+.venv/
+.claude/
+__pycache__/
+
+# Course materials supplied by the instructor (not ours to redistribute)
+Final-project-report-instructions.pdf
+IS 507_ Final Project Report-example-1.pdf
+
+# LaTeX build byproducts (the PDF report itself is versioned)
+*.aux
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.bbl
+*.blg
+
+# Local page previews (visual checks only)
+output/preview/
