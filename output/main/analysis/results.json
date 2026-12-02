@@ -6,52 +6,52 @@
   "timeouts": 0,
   "turn_caps": 0,
   "model": "sim",
-  "git_rev": "3d53770",
+  "git_rev": "61fac25",
   "h2": {
     "random_sd": {
-      "member": 0.5739124186057953,
-      "case": 3.1556670282512984
+      "member": 0.31402562216335217,
+      "case": 2.3517919968127643
     },
-    "interaction_wald_chi2": 2.017003679704529,
-    "interaction_p": 0.5688850386145454,
+    "interaction_wald_chi2": 0.6380135566770463,
+    "interaction_p": 0.887677517319744,
     "interaction_df": 3,
-    "role_wald_chi2": 6.990481133714916,
-    "role_p": 0.3217283965963111,
+    "role_wald_chi2": 11.878778240808183,
+    "role_p": 0.06472839764748776,
     "role_df": 6
   },
   "h1": {
     "paired_members": {
       "members": 32,
-      "mean_low": 0.953125,
-      "mean_high": 0.703125,
-      "mean_diff_high_minus_low": -0.25,
-      "wilcoxon_p": 0.0018166629123244687
+      "mean_low": 0.9375,
+      "mean_high": 0.640625,
+      "mean_diff_high_minus_low": -0.296875,
+      "wilcoxon_p": 0.0007245573223565189
     },
-    "high_OR": 0.11366563639833285,
-    "high_OR_lo": 0.06131682177390628,
-    "high_OR_hi": 0.21070689125860953
+    "high_OR": 0.12389342922259039,
+    "high_OR_lo": 0.06976222582066541,
+    "high_OR_hi": 0.22002712247157213
   },
   "indicators": {
-    "verification_rate_conflicts_overall": 0.828125,
-    "verification_rate_conflicts_low": 0.953125,
-    "verification_rate_conflicts_high": 0.703125,
+    "verification_rate_conflicts_overall": 0.7890625,
+    "verification_rate_conflicts_low": 0.9375,
+    "verification_rate_conflicts_high": 0.640625,
     "accept_rate_by_role": {
-      "physician": 0.328,
-      "case_manager": 0.422,
-      "social_worker": 0.281,
-      "nurse": 0.391
+      "physician": 0.375,
+      "case_manager": 0.484,
+      "social_worker": 0.312,
+      "nurse": 0.375
     },
     "override_rate_by_role": {
-      "physician": 0.391,
-      "case_manager": 0.328,
-      "social_worker": 0.469,
+      "physician": 0.359,
+      "case_manager": 0.266,
+      "social_worker": 0.422,
       "nurse": 0.344
     }
   },
   "overall": {
-    "appropriate_rate": 0.75,
-    "congruent_accept_rate": 0.6796875,
-    "conflict_appropriate_rate": 0.8203125
+    "appropriate_rate": 0.7265625,
+    "congruent_accept_rate": 0.671875,
+    "conflict_appropriate_rate": 0.78125
   },
   "descriptives_csv": "tables/descriptives.csv"
 }

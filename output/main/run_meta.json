@@ -2,13 +2,13 @@
   "model": "sim",
   "weights": "Mistral-Small-3.2-24B-Instruct-2506",
   "base_url": "http://127.0.0.1:8000/v1",
-  "git_rev": "3d53770",
+  "git_rev": "61fac25",
   "members": 32,
   "cases": 256,
   "invalid": 0,
   "timeouts": 0,
   "turn_caps": 0,
-  "lenient_format": 6,
+  "lenient_format": 7,
   "settings": {
     "SEED": 504,
     "HIGH_CASE_LIMIT_S": 90,
@@ -19,5 +19,5 @@
     "TOP_P": 0.9,
     "MAX_TOKENS": 220
   },
-  "elapsed_s": 129.2
+  "elapsed_s": 129.1
 }

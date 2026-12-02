@@ -1,6 +1,6 @@
 ,value
-verification_rate_conflicts_overall,0.828125
-verification_rate_conflicts_low,0.953125
-verification_rate_conflicts_high,0.703125
-accept_rate_by_role,"{'physician': 0.328, 'case_manager': 0.422, 'social_worker': 0.281, 'nurse': 0.391}"
-override_rate_by_role,"{'physician': 0.391, 'case_manager': 0.328, 'social_worker': 0.469, 'nurse': 0.344}"
+verification_rate_conflicts_overall,0.7890625
+verification_rate_conflicts_low,0.9375
+verification_rate_conflicts_high,0.640625
+accept_rate_by_role,"{'physician': 0.375, 'case_manager': 0.484, 'social_worker': 0.312, 'nurse': 0.375}"
+override_rate_by_role,"{'physician': 0.359, 'case_manager': 0.266, 'social_worker': 0.422, 'nurse': 0.344}"

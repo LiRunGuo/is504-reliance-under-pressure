@@ -49,6 +49,11 @@ def load(run):
     df["accepted"] = (df["decision"] == "accept").astype(int)
     df["overridden"] = (df["decision"] == "override").astype(int)
     df["role"] = pd.Categorical(df["role"], categories=ROLE_ORDER)
+    # Sensitivity outcome: on congruent cases a verify is also counted as appropriate (the proposal penalises
+    # accepting a conflicting prediction, not questioning a correct one). Conflicting cases are unchanged.
+    df["appropriate_lenient"] = np.where(df["congruent"] == 1,
+                                         df["decision"].isin(["accept", "verify"]).astype(int),
+                                         df["appropriate"]).astype(int)
     conf = df["congruent"] == 0
     df["checked"] = np.nan
     df.loc[conf, "checked"] = df.loc[conf, "critical_opened"].astype(float)
@@ -120,7 +125,7 @@ def tidy_names(names):
 
 def fit_mixed(df, formula):
     vc = {"member": "0 + C(participant_id)", "case": "0 + C(case_id)"}
-    model = BinomialBayesMixedGLM.from_formula(formula, vc, df)
+    model = BinomialBayesMixedGLM.from_formula(formula, vc, df)  # the formula's left side names the outcome
     res = model.fit_vb()
     fe = pd.DataFrame({"term": tidy_names(model.exog_names), "coef": res.fe_mean, "sd": res.fe_sd})
     fe["odds_ratio"] = np.exp(fe["coef"])
@@ -279,11 +284,22 @@ def main():
                      "interaction_df": inter[2], "role_wald_chi2": role_main[0], "role_p": role_main[1],
                      "role_df": role_main[2]}
 
-    # Sensitivity: exclude cases closed by the time limit; add experience
+    # Sensitivity: exclude cases closed by the time limit; add experience; lenient congruent outcome
     fe_nt, _ = fit_mixed(df[df["timed_out"] == 0], f2)
     fe_nt.to_csv(out / "tables" / "sensitivity_no_timeouts.csv", index=False)
     fe_exp, _ = fit_mixed(df, f2 + " + experience_years")
     fe_exp.to_csv(out / "tables" / "sensitivity_experience.csv", index=False)
+    fe_len, _ = fit_mixed(df, f2.replace("appropriate ~", "appropriate_lenient ~"))
+    fe_len.to_csv(out / "tables" / "sensitivity_congruent_verify_ok.csv", index=False)
+    cong = df[df["congruent"] == 1]
+    results["congruent_decisions"] = {
+        "accept": float((cong["decision"] == "accept").mean()),
+        "verify": float((cong["decision"] == "verify").mean()),
+        "override": float((cong["decision"] == "override").mean()),
+        "accept_low": float((cong.loc[cong["workload"] == "low", "decision"] == "accept").mean()),
+        "accept_high": float((cong.loc[cong["workload"] == "high", "decision"] == "accept").mean()),
+    }
+    results["appropriate_lenient_rate"] = float(df["appropriate_lenient"].mean())
 
     # H1: checking in conflicting cases, low vs high workload
     conf = df[df["congruent"] == 0].copy()
