@@ -192,10 +192,10 @@ def table_tex(desc, path):
 
 
 def fe_tex(fe, path):
-    lines = [r"\begin{tabular}{lrrr}", r"\toprule", r"Term & OR & 95\% interval & Coefficient SD \\", r"\midrule"]
+    lines = [r"\begin{tabular}{lrr}", r"\toprule", r"Term & Odds ratio & 95\% interval \\", r"\midrule"]
     for _, r in fe.iterrows():
         term = r["term"].replace("_", r"\_").replace("&", r"\&")
-        lines.append(f"{term} & {r['odds_ratio']:.2f} & [{r['or_lo']:.2f}, {r['or_hi']:.2f}] & {r['sd']:.2f} \\\\")
+        lines.append(f"{term} & {r['odds_ratio']:.2f} & [{r['or_lo']:.2f}, {r['or_hi']:.2f}] \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
