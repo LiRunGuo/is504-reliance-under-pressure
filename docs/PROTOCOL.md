@@ -1,0 +1,70 @@
+# Study protocol as run (IS 504, simulated version of the proposal)
+
+This file records what was actually implemented, the parameter values used, and every departure from
+`IS 504 Course Project.md` (second draft). Read it with the Final Report.
+
+## What is simulated, and why
+
+The proposal calls for 32 inpatient team members (8 per role) completing scenarios in a simulated EHR, recruited
+through an academic hospital after IRB approval. No participants could be recruited and no IRB approval exists, so
+the study was run as a **simulation with language-model role-play agents** ("simulated team members"). Nothing in
+this repository, the report, or the data describes real clinicians. The scenario bank was written by the authors and
+has not been reviewed by clinicians.
+
+## Design (as run)
+
+| Element | Proposal | As run |
+|---|---|---|
+| Participants | 32 team members, 8 per role | 32 simulated members, 8 per role (LLM agents with a role persona) |
+| Between-member factor | Professional role (4 levels) | Same |
+| Within-member factors | Workload (low, high) and prediction congruence (2 each) | Same; 2 blocks x 4 cases per member |
+| Block order | Counterbalanced | Counterbalanced within role (4 low-first, 4 high-first) |
+| Cases per block | 2 congruent, 2 conflicting | 2 congruent, 1 over-optimistic conflict, 1 over-pessimistic conflict |
+| Cases per member | 8 | 8 distinct cases drawn from a bank of 12 (6 congruent, 3 optimistic, 3 pessimistic) |
+| Decision options | accept, verify, override | Same |
+| Chart | Notes, labs, orders, care-management tabs | Same; key conflict evidence is in exactly one tab (checked by `code/scenarios.py`) |
+| High-workload limit | 90 s per case, simulated pages | 90 s per case; 30 s page at the start of each case; 20 s per tab opened |
+| Low-workload limit | none | none (action cap of 8 actions per case in both blocks) |
+| Debrief | 3 short questions after both blocks | Same, asked of each member; answers stored, not analysed formally |
+| Clinical reviewers define criteria | 4 clinicians, before data collection | **Not done.** The authors defined the criteria in `materials/scenarios.json` (`direction`, `critical_tab`, `key_evidence`) |
+| Scenario development | with a case manager and a hospitalist, reviewed by a nurse and a social worker, piloted with three clinicians | **Not done.** Authored by the team; piloted only with simulated members |
+
+## Measures (as run)
+
+- **Appropriate reliance** (primary). Congruent case: appropriate if the member accepts the prediction. Conflicting
+  case: appropriate only if the critical chart tab was opened before deciding *and* the member did not accept the
+  prediction. Accepting or questioning alone does not count.
+- **Verification rate** (conflicting cases): share of conflicting cases in which the critical tab was opened.
+- **Challenge rate**: share of conflicting cases decided as verify or override.
+- **Accept and override rates** by role (monitoring indicators in the proposal's Table 2).
+- **Response time**: simulated seconds used in the high-workload block (the clock does not measure model latency).
+- A case closed by the time limit or the action cap leaves the prediction standing, so it is recorded as **accept**
+  (`default_applied = 1`). Replies that could not be parsed after two retries are excluded.
+
+## Analysis (as run)
+
+- H2: mixed-effects logistic regression (variational Bayes, statsmodels) with appropriate reliance as outcome, fixed
+  effects workload, role, workload x role, and congruence, and random intercepts for members and cases. A GEE with
+  an exchangeable correlation within members is reported as a check.
+- H1: the same mixed logit for the verification of conflicting cases (workload and conflict direction), plus a
+  paired Wilcoxon test on member-level verification rates.
+- Sensitivity: H2 without the cases closed by the time limit; H2 with experience (years) as a covariate.
+
+## Model and software
+
+- Team members: `Qwen2.5-7B-Instruct` (open weights, from the Yokota model store), served by vLLM 0.34.0rc1 on one
+  A6000 GPU at temperature 0.7, top-p 0.9, seed 504 (per-request seeds derived from member, block, case and turn).
+  Sampling is not bit-for-bit reproducible across batched GPU runs; the saved transcripts are the record.
+- Analysis: Python 3.12, numpy, pandas, scipy, statsmodels 0.15.0, matplotlib. Exact versions are in each run's
+  `versions.txt`.
+
+## Limitations that the report must state
+
+1. Simulated members are language-model role-plays, not clinicians. Results describe this model under this prompt,
+   not human reliance. Human-subject validation would be the necessary next step.
+2. The workload mechanism (time limit, page cost) and the default-accept rule for time-outs are design choices, and
+   the effect of workload depends on them. The sensitivity analysis without time-outs shows whether the conclusions
+   depend on the default rule.
+3. The conflict evidence and the reviewer criteria were written by the authors without clinician review.
+4. Thirty-two members and twelve cases give little power for role-by-workload interactions; the models are exploratory,
+   as in the proposal.

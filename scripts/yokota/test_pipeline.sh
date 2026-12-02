@@ -2,7 +2,7 @@
 # CPU smoke test of the whole chain (logic tests, mock language model, experiment runner, analysis).
 # No GPU and no model weights are needed, so it is the first thing to run after a code change.
 # Usage (login node, from the project folder): ybatch scripts/yokota/test_pipeline.sh -- <run_name> <members>
-#YBATCH -r threadripper-3960x_1
+#YBATCH -r epyc-7502_1
 #SBATCH -N 1
 #SBATCH -J is504-test
 #SBATCH --time=00:30:00
