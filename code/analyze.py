@@ -296,9 +296,9 @@ def main():
     h1["or_lo"] = np.exp(h1["coef"] - 1.96 * h1["sd"])
     h1["or_hi"] = np.exp(h1["coef"] + 1.96 * h1["sd"])
     h1.to_csv(out / "tables" / "h1_checking_mixed_logit.csv", index=False)
-    results["h1"] = {"paired_members": paired_checking(df), "high_OR": float(h1.loc[h1["term"] == "high", "odds_ratio"].iloc[0]),
-                     "high_OR_lo": float(h1.loc[h1["term"] == "high", "or_lo"].iloc[0]),
-                     "high_OR_hi": float(h1.loc[h1["term"] == "high", "or_hi"].iloc[0])}
+    hi_row = h1.loc[h1["term"] == "High workload (vs low)"].iloc[0]
+    results["h1"] = {"paired_members": paired_checking(df), "high_OR": float(hi_row["odds_ratio"]),
+                     "high_OR_lo": float(hi_row["or_lo"]), "high_OR_hi": float(hi_row["or_hi"])}
 
     # Monitoring indicators (proposal Table 2) that the simulation can compute
     ind = {
