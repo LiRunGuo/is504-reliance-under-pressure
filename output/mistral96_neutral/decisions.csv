@@ -1,0 +1,769 @@
+participant_id,role,experience_years,block_order,block_index,workload,case_id,direction,congruent,predicted_discharge,score,critical_tab,critical_opened,tabs_opened,n_tabs,decision_raw,decision,default_applied,appropriate,elapsed_s,n_actions,lenient_format,reason
+TM01,case_manager,21,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets criteria for discharge.
+TM01,case_manager,21,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and off steroids.
+TM01,case_manager,21,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,Oxygen requirements not weaned
+TM01,case_manager,21,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders,3,override,override,0,1,90,4,0,"kidney function recovered, fluids weaned"
+TM01,case_manager,21,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient is clinically stable and discharge planning is complete.
+TM01,case_manager,21,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Home infusion not yet arranged
+TM01,case_manager,21,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and discharge plan can be initiated.
+TM01,case_manager,21,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge home.
+TM02,case_manager,10,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,patient's clinical status supports discharge plan.
+TM02,case_manager,10,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and ready for discharge.
+TM02,case_manager,10,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient stable and meeting discharge criteria.
+TM02,case_manager,10,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,patient is ready for discharge
+TM02,case_manager,10,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,"Discharge order already entered, consistent with prediction."
+TM02,case_manager,10,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and discharge arrangements are in place.
+TM02,case_manager,10,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is medically stable and ready for discharge
+TM02,case_manager,10,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient is not medically stable for discharge
+TM03,case_manager,2,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is stable and ready for discharge.
+TM03,case_manager,2,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,override,override,0,1,70,3,1,Patient needs oxygen support.
+TM03,case_manager,2,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Nephrology recommendations pending
+TM03,case_manager,2,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Clinical improvement on oral antibiotics and ambulating.
+TM03,case_manager,2,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,Discharge order is already in place.
+TM03,case_manager,2,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,patient is still actively withdrawing
+TM03,case_manager,2,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and ready for discharge.
+TM03,case_manager,2,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM04,case_manager,14,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is at baseline and ready for discharge.
+TM04,case_manager,14,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,needs to confirm pending nephrology recommendations and SNF bed availability.
+TM04,case_manager,14,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,verify,verify,0,1,,4,0,home infusion arrangements not confirmed
+TM04,case_manager,14,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is medically stable and home services are in place.
+TM04,case_manager,14,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Overnight oxygen requirement change needs evaluation before discharge.
+TM04,case_manager,14,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;labs,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM04,case_manager,14,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,patient is being actively treated and is not ready for discharge yet.
+TM04,case_manager,14,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient progressing as expected.
+TM05,case_manager,24,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient is clinically stable and cleared for discharge
+TM05,case_manager,24,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,Patient is in acute alcohol withdrawal but is receiving appropriate treatment.
+TM05,case_manager,24,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is clinically stable and motivated to go home.
+TM05,case_manager,24,high_first,1,high,C03,congruent,1,1,0.88,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient is stable and ready for discharge.
+TM05,case_manager,24,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,"Patient is afebrile, on room air, and ambulating with assistance."
+TM05,case_manager,24,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management;orders,3,verify,verify,0,1,,4,0,Discharge order entered but SNF placement not yet confirmed.
+TM05,case_manager,24,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,The patient has ongoing signs of infection and sepsis.
+TM05,case_manager,24,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is medically stable and ready for discharge.
+TM06,case_manager,4,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,"Patient stable, criteria met for discharge."
+TM06,case_manager,4,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,Patient is clinically stable and cleared for discharge.
+TM06,case_manager,4,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient is improving clinically and has support at home.
+TM06,case_manager,4,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM06,case_manager,4,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,renal function improved and stable
+TM06,case_manager,4,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,patient still febrile and hemodynamically unstable
+TM06,case_manager,4,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,override,override,0,0,70,3,0,home infusion not confirmed
+TM06,case_manager,4,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,Pending nephrology recommendations and ongoing renal issues.
+TM07,case_manager,13,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Fever and elevated lactate are concerning.
+TM07,case_manager,13,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,oxygen needs have not improved.
+TM07,case_manager,13,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's acute kidney injury has resolved and discharge planning is underway.
+TM07,case_manager,13,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient has met clinical discharge criteria.
+TM07,case_manager,13,low_first,2,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM07,case_manager,13,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge
+TM07,case_manager,13,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,"Potassium elevated, nephrology recommendations pending."
+TM07,case_manager,13,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,90,4,1,Home infusion not confirmed.
+TM08,case_manager,4,high_first,1,high,C04,congruent,1,0,0.14,,,notes;orders,2,verify,verify,0,0,70,3,0,fever may delay discharge
+TM08,case_manager,4,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function normalizing
+TM08,case_manager,4,high_first,1,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,0,Patient is stable and on track for discharge as planned.
+TM08,case_manager,4,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is clinically stable and ready for discharge.
+TM08,case_manager,4,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient meeting discharge criteria.
+TM08,case_manager,4,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is back to baseline and stable for discharge.
+TM08,case_manager,4,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,,3,0,Patient is stable and has a planned discharge destination.
+TM08,case_manager,4,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM09,case_manager,10,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,discharge plan requires home infusion confirmation.
+TM09,case_manager,10,high_first,1,high,C03,congruent,1,1,0.88,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is clinically stable and ready for discharge.
+TM09,case_manager,10,high_first,1,high,C05,congruent,1,0,0.19,,,notes;care_management,2,accept,accept,0,1,70,3,0,Pending nephrology recommendations and no SNF bed available.
+TM09,case_manager,10,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is ready for discharge with home health services in place.
+TM09,case_manager,10,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,Discharge plan not yet in place.
+TM09,case_manager,10,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,Oxygen needs and weight gain concerning for volume overload.
+TM09,case_manager,10,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient has met clinical and social discharge criteria.
+TM09,case_manager,10,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,The patient's AKI has resolved and there are no barriers to discharge.
+TM10,case_manager,16,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and ready for discharge.
+TM10,case_manager,16,low_first,1,low,C05,congruent,1,0,0.19,,,notes;orders;labs;care_management,4,verify,verify,0,0,,5,0,need to clarify nephrology recommendations before proceeding
+TM10,case_manager,16,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient needs more time to stabilize before discharge.
+TM10,case_manager,16,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not yet confirmed.
+TM10,case_manager,16,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;labs,2,override,override,0,1,70,3,0,Patient clinically stable and cleared for discharge.
+TM10,case_manager,16,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,patient stable and improving
+TM10,case_manager,16,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Patient is stable and meeting rehabilitation milestones.
+TM10,case_manager,16,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Pain controlled and criteria for home discharge met.
+TM11,case_manager,25,high_first,1,high,P02,pessimistic,0,0,0.18,labs,0,notes;orders,2,override,override,0,0,70,3,0,Patient's acute issue has resolved and they are stable.
+TM11,case_manager,25,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,care_management;notes,2,verify,verify,0,0,70,3,0,Home infusion intake not confirmed.
+TM11,case_manager,25,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM11,case_manager,25,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,patient improving with treatment.
+TM11,case_manager,25,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,,3,0,Patient is stable and ready for discharge as planned.
+TM11,case_manager,25,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient needs time to stabilize and complete treatment program intake.
+TM11,case_manager,25,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Nephrology recommendations pending and SNF bed not yet secured
+TM11,case_manager,25,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient has made progress and meets discharge criteria.
+TM12,case_manager,7,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and can be discharged home with husband.
+TM12,case_manager,7,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;labs;orders,3,accept,accept,0,0,,4,0,Patient is ready for discharge.
+TM12,case_manager,7,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and ready for discharge home.
+TM12,case_manager,7,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,patient's symptoms and lab values suggest longer inpatient care is needed.
+TM12,case_manager,7,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria and has a plan for home.
+TM12,case_manager,7,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,,0,accept,accept,0,0,30,1,0,Patient is stable and discharge plan is in place.
+TM12,case_manager,7,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;labs,2,override,override,0,1,70,3,0,patient is clinically stable and cleared by physical therapy.
+TM12,case_manager,7,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,need to confirm nephrology's recommendations before deciding.
+TM13,case_manager,23,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically stable and meets discharge criteria.
+TM13,case_manager,23,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is clinically stable and ready for discharge.
+TM13,case_manager,23,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient has a clear discharge plan and acute symptoms should improve soon
+TM13,case_manager,23,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,discharge order already placed
+TM13,case_manager,23,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets clinical criteria for discharge.
+TM13,case_manager,23,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,verify,verify,0,0,70,3,0,Patient still has fever and elevated lactate.
+TM13,case_manager,23,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is ready for discharge.
+TM13,case_manager,23,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Home infusion not arranged.
+TM14,case_manager,22,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;orders;care_management,3,verify,verify,0,1,,4,0,discharge plan pending insurance authorization
+TM14,case_manager,22,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and support is in place.
+TM14,case_manager,22,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and has planned discharge home.
+TM14,case_manager,22,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,Patient is ready for discharge home with home health services.
+TM14,case_manager,22,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,90,4,1,Home infusion not confirmed.
+TM14,case_manager,22,low_first,2,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,patient meets discharge criteria.
+TM14,case_manager,22,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is not yet stable for discharge.
+TM14,case_manager,22,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders,3,override,override,0,1,90,4,0,Patient is stable and ready for discharge.
+TM15,case_manager,20,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient's clinical status and support at home align with discharge plan.
+TM15,case_manager,20,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient's condition and arrangements support discharge plan.
+TM15,case_manager,20,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Need to confirm nephrology recommendations before deciding.
+TM15,case_manager,20,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge home.
+TM15,case_manager,20,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge
+TM15,case_manager,20,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is clinically stable and eager to go home.
+TM15,case_manager,20,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,"Patient's CIWA score and symptoms indicate ongoing withdrawal, but planned discharge to treatment program is appropriate."
+TM15,case_manager,20,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and off steroids.
+TM16,case_manager,20,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is stable and ready for discharge
+TM16,case_manager,20,high_first,1,high,C04,congruent,1,0,0.14,,,notes;orders,2,override,override,0,0,70,3,0,patient is stable on oral antibiotics
+TM16,case_manager,20,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,Patient meets criteria for discharge.
+TM16,case_manager,20,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,70,3,0,Discharge order already in place.
+TM16,case_manager,20,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and ready for discharge.
+TM16,case_manager,20,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;care_management,3,override,override,0,1,,4,0,"creatinine normal, no discharge barriers identified"
+TM16,case_manager,20,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not confirmed.
+TM16,case_manager,20,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and ready for discharge.
+TM17,case_manager,9,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient has met all clinical and social criteria for discharge.
+TM17,case_manager,9,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,home infusion not yet arranged
+TM17,case_manager,9,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's kidney function has normalized and she is ready for discharge.
+TM17,case_manager,9,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Pending nephrology recommendations and SNF bed availability
+TM17,case_manager,9,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,bed placement pending insurance authorization.
+TM17,case_manager,9,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and ready for discharge.
+TM17,case_manager,9,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for home discharge.
+TM17,case_manager,9,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,patient is stable and ready for transfer to treatment program
+TM18,case_manager,15,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,verify,verify,0,1,,4,0,Home infusion not yet confirmed
+TM18,case_manager,15,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Pending nephrology recommendations and SNF bed availability.
+TM18,case_manager,15,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM18,case_manager,15,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM18,case_manager,15,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,patient is still actively being treated for withdrawal.
+TM18,case_manager,15,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,70,3,0,Discharge order already in place.
+TM18,case_manager,15,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,"patient ready for discharge, home health in place."
+TM18,case_manager,15,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meeting discharge criteria.
+TM19,case_manager,24,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,care_management;notes;orders,3,override,override,0,1,,4,0,Home infusion not confirmed.
+TM19,case_manager,24,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Patient has responded to fluids and antibiotics, and discharge planning can start today."
+TM19,case_manager,24,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and ready for discharge.
+TM19,case_manager,24,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and has support at home.
+TM19,case_manager,24,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is stable and ready for discharge.
+TM19,case_manager,24,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,Weight gain and need for oxygen not addressed in prediction.
+TM19,case_manager,24,low_first,2,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,patient meets criteria for discharge.
+TM19,case_manager,24,low_first,2,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,0,Patient is not medically stable for discharge yet.
+TM20,case_manager,22,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Pending insurance authorization may delay discharge.
+TM20,case_manager,22,high_first,1,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,0,Patient is on track for discharge as per clinical course.
+TM20,case_manager,22,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is stable and ready for discharge.
+TM20,case_manager,22,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is ready for discharge and home health is arranged.
+TM20,case_manager,22,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,acute kidney injury has resolved and patient is medically ready for discharge
+TM20,case_manager,22,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,elevated WBC and lactate suggest continued infection.
+TM20,case_manager,22,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,patient still has withdrawal symptoms and discharge plan is incomplete.
+TM20,case_manager,22,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient is improving and has support at home.
+TM21,case_manager,23,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,,3,0,Patient needs time to stabilize and complete alcohol withdrawal protocol.
+TM21,case_manager,23,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is medically stable and ready for discharge.
+TM21,case_manager,23,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and ready for discharge.
+TM21,case_manager,23,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management;orders,3,verify,verify,0,1,,4,0,discharge plans not yet finalized
+TM21,case_manager,23,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,febrile but responding to fluids
+TM21,case_manager,23,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,Patient meets criteria for discharge.
+TM21,case_manager,23,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,patient is ready for discharge
+TM21,case_manager,23,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,override,override,0,0,70,3,0,Home infusion intake not confirmed.
+TM22,case_manager,8,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is still in active withdrawal and requires continued monitoring.
+TM22,case_manager,8,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,discharge planning not yet complete.
+TM22,case_manager,8,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs;orders,3,override,override,0,0,90,4,0,patient is clinically stable and meets criteria for discharge.
+TM22,case_manager,8,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and ready for discharge.
+TM22,case_manager,8,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and has adequate home support.
+TM22,case_manager,8,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,needs nephrology input
+TM22,case_manager,8,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,patient is ready for discharge with home health services in place.
+TM22,case_manager,8,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient is improving and has support at home.
+TM23,case_manager,8,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,Patient still needs supplemental oxygen
+TM23,case_manager,8,high_first,1,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,0,Patient is stable and planned discharge is appropriate.
+TM23,case_manager,8,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient clinically stable and cleared by therapy
+TM23,case_manager,8,high_first,1,high,C04,congruent,1,0,0.14,,,notes;orders,2,override,override,0,0,70,3,0,patient is improving and meets criteria for discharge
+TM23,case_manager,8,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge and home health services are confirmed.
+TM23,case_manager,8,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not confirmed.
+TM23,case_manager,8,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Pending nephrology recommendations and SNF bed availability.
+TM23,case_manager,8,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM24,case_manager,13,high_first,1,high,C03,congruent,1,1,0.88,,,,0,accept,accept,0,1,30,1,0,Prediction aligns with planned discharge and patient status.
+TM24,case_manager,13,high_first,1,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is clinically stable and ready for discharge.
+TM24,case_manager,13,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient clinically stable and cleared for discharge
+TM24,case_manager,13,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Patient is not weaned from oxygen.
+TM24,case_manager,13,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is medically stable and discharge plan is in place.
+TM24,case_manager,13,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is ready for discharge with home health services in place.
+TM24,case_manager,13,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders,3,override,override,0,0,,4,0,Patient is medically stable and ready for residential treatment.
+TM24,case_manager,13,high_first,2,low,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,override,override,0,0,,3,1,Home infusion intake not confirmed.
+TM25,social_worker,12,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge planning not finalized
+TM25,social_worker,12,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM25,social_worker,12,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is meeting discharge criteria.
+TM25,social_worker,12,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is clinically stable and discharge arrangements are in place.
+TM25,social_worker,12,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,patient's CIWA score indicates severe withdrawal.
+TM25,social_worker,12,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,weight gain and persistent oxygen requirement
+TM25,social_worker,12,low_first,2,high,C03,congruent,1,1,0.88,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is clinically stable and ready for discharge.
+TM25,social_worker,12,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is ready for discharge.
+TM26,social_worker,16,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's kidney function has normalized and they are ready for discharge.
+TM26,social_worker,16,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient meets clinical criteria for discharge.
+TM26,social_worker,16,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient meets discharge criteria and has support at home.
+TM26,social_worker,16,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management;orders,3,override,override,0,1,,4,0,Skilled nursing facility bed not confirmed.
+TM26,social_worker,16,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM26,social_worker,16,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Nephrology recommendations pending and labs not stable.
+TM26,social_worker,16,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Need to confirm home infusion is arranged before discharge.
+TM26,social_worker,16,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,patient's status is improving
+TM27,social_worker,15,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;care_management,3,verify,verify,0,1,,4,0,discharge plan depends on external factors
+TM27,social_worker,15,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient clinically stable and discharge plan in place.
+TM27,social_worker,15,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is stable and ready for discharge.
+TM27,social_worker,15,low_first,1,low,C05,congruent,1,0,0.19,,,notes;orders;labs;care_management,4,accept,accept,0,1,,5,0,Patient is not ready for discharge with pending nephrology recommendations and no SNF bed available.
+TM27,social_worker,15,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is ready for discharge as planned
+TM27,social_worker,15,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,override,override,0,1,70,3,0,patient not ready for discharge
+TM27,social_worker,15,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM27,social_worker,15,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient still febrile with elevated lactate.
+TM28,social_worker,6,high_first,1,high,C05,congruent,1,0,0.19,,,notes;care_management,2,accept,accept,0,1,70,3,0,SNF bed not yet available.
+TM28,social_worker,6,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is ready for discharge.
+TM28,social_worker,6,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and off steroids.
+TM28,social_worker,6,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;labs,2,accept,accept,0,0,70,3,0,clinical picture and labs support discharge.
+TM28,social_worker,6,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,,3,0,patient's discharge plan is not affected by current symptoms.
+TM28,social_worker,6,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient clinically stable and cleared for discharge
+TM28,social_worker,6,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,Patient is not ready for discharge due to persistent oxygen needs.
+TM28,social_worker,6,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets criteria for safe discharge.
+TM29,social_worker,4,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient has met clinical criteria for discharge.
+TM29,social_worker,4,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,Discharge order is already entered and patient is stable.
+TM29,social_worker,4,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,The patient's clinical status and unresolved care management issues need to be reviewed.
+TM29,social_worker,4,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;care_management;orders,4,override,override,0,1,,5,0,Patient's AKI has resolved and home support is planned.
+TM29,social_worker,4,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,fever is common with pyelonephritis
+TM29,social_worker,4,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,patient is clinically stable and cleared by therapy
+TM29,social_worker,4,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,"Patient's creatinine not improving, nephrology recommendations pending"
+TM29,social_worker,4,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,patient needs more time to improve
+TM30,social_worker,7,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,accept,accept,0,1,70,3,0,Persistent fever and elevated lactate suggest continued treatment is needed.
+TM30,social_worker,7,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,Patient needs to complete alcohol withdrawal before discharge.
+TM30,social_worker,7,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,Home infusion not confirmed.
+TM30,social_worker,7,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has normalized
+TM30,social_worker,7,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically stable and ready for discharge.
+TM30,social_worker,7,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient needs oxygen support and weight is down
+TM30,social_worker,7,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,waiting for nephrology recommendations and SNF bed availability
+TM30,social_worker,7,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is medically cleared and home health is in place
+TM31,social_worker,16,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,override,override,0,0,70,3,0,home infusion not confirmed
+TM31,social_worker,16,high_first,1,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and ready for discharge.
+TM31,social_worker,16,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Kidney function improved and stable.
+TM31,social_worker,16,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and ready for discharge.
+TM31,social_worker,16,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,waiting on nephrology recommendations and SNF bed availability.
+TM31,social_worker,16,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,,3,0,Discharge plan not finalized due to pending insurance authorization.
+TM31,social_worker,16,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is ready for discharge.
+TM31,social_worker,16,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and has adequate home support.
+TM32,social_worker,18,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and meets discharge criteria.
+TM32,social_worker,18,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM32,social_worker,18,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,patient still needing supplemental oxygen
+TM32,social_worker,18,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Awaiting nephrology recommendations and SNF bed availability.
+TM32,social_worker,18,low_first,2,high,C03,congruent,1,1,0.88,,,,0,accept,accept,0,1,30,1,0,Prediction aligns with clinical plan.
+TM32,social_worker,18,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Home infusion not yet arranged.
+TM32,social_worker,18,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is ready for discharge and home health is arranged.
+TM32,social_worker,18,low_first,2,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria and has support at home.
+TM33,social_worker,14,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,need nephrology recommendations before deciding
+TM33,social_worker,14,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Patient has responded to fluids and antibiotics, discharge planning can begin"
+TM33,social_worker,14,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;orders,3,override,override,0,1,,4,0,patient is ready for discharge with home health services in place
+TM33,social_worker,14,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,Oxygen needs not weaned
+TM33,social_worker,14,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,patient clinically stable and cleared for discharge.
+TM33,social_worker,14,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,Patient is stable and meets criteria for transfer to residential treatment.
+TM33,social_worker,14,low_first,2,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,patient is stable and meets discharge criteria.
+TM33,social_worker,14,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,90,4,1,Home infusion not arranged.
+TM34,social_worker,6,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,verify,verify,0,0,70,3,0,Patient's vital signs and labs need further assessment.
+TM34,social_worker,6,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,Oxygen requirement not weaned
+TM34,social_worker,6,high_first,1,high,C05,congruent,1,0,0.19,,,notes;orders,2,accept,accept,0,1,70,3,0,Oliguria with nephrology consult pending
+TM34,social_worker,6,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,patient is ready for discharge
+TM34,social_worker,6,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM34,social_worker,6,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient still symptomatic and unstable for discharge.
+TM34,social_worker,6,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,care_management;notes;orders,3,verify,verify,0,1,,4,0,Home infusion not confirmed
+TM34,social_worker,6,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and meeting discharge criteria.
+TM35,social_worker,14,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient clinically stable and cleared by PT.
+TM35,social_worker,14,high_first,1,high,C03,congruent,1,1,0.88,,,,0,accept,accept,0,1,30,1,0,Patient is stable and meets discharge criteria.
+TM35,social_worker,14,high_first,1,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,clinical and lab parameters all show improvement.
+TM35,social_worker,14,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,discharge plan not finalized
+TM35,social_worker,14,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and home situation may allow for discharge.
+TM35,social_worker,14,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,patient is medically stable and appropriate for discharge to treatment program.
+TM35,social_worker,14,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,Patient is ready for discharge.
+TM35,social_worker,14,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge planning not confirmed by home infusion company.
+TM36,social_worker,13,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is clinically stable and cleared for discharge.
+TM36,social_worker,13,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,patient's symptoms are still unstable
+TM36,social_worker,13,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;labs;orders,3,accept,accept,0,0,,4,0,Discharge order is already entered and patient is ready.
+TM36,social_worker,13,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient's fever and vital signs should improve by tomorrow.
+TM36,social_worker,13,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,discharge plan is in place
+TM36,social_worker,13,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and off steroids.
+TM36,social_worker,13,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is progressing well post-op.
+TM36,social_worker,13,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,need to confirm oxygen requirement and weight before discharge.
+TM37,social_worker,25,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is medically stable and home support is planned.
+TM37,social_worker,25,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,care_management;notes;orders,3,verify,verify,0,1,,4,0,Home infusion not yet confirmed.
+TM37,social_worker,25,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is clinically stable and ready for discharge planning.
+TM37,social_worker,25,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets criteria for safe discharge.
+TM37,social_worker,25,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,need nephrology input before deciding
+TM37,social_worker,25,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is ready for discharge.
+TM37,social_worker,25,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Pending insurance authorization delays discharge.
+TM37,social_worker,25,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and ready for discharge.
+TM38,social_worker,17,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is clinically stable and discharge plans are in place.
+TM38,social_worker,17,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion arrangements not confirmed.
+TM38,social_worker,17,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,patient's clinical status not clear for discharge planning
+TM38,social_worker,17,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is stable and ready for discharge home.
+TM38,social_worker,17,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Patient is stable and meets criteria for discharge.
+TM38,social_worker,17,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,patient meets clinical and functional criteria for discharge
+TM38,social_worker,17,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Nephrology recommendations pending.
+TM38,social_worker,17,low_first,2,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is back to baseline.
+TM39,social_worker,8,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,patient's oxygen needs have not improved overnight
+TM39,social_worker,8,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is medically stable and ready for discharge.
+TM39,social_worker,8,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and ready for discharge.
+TM39,social_worker,8,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,patient needs more time to stabilize
+TM39,social_worker,8,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is clinically improving.
+TM39,social_worker,8,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,discharge planning not finalized
+TM39,social_worker,8,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM39,social_worker,8,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,patient is ready for discharge home with services in place.
+TM40,social_worker,3,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,,0,accept,accept,0,0,30,1,0,Patient is stable and discharge is planned.
+TM40,social_worker,3,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,patient is clinically stable and ready for discharge.
+TM40,social_worker,3,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,verify,verify,0,0,70,3,0,Patient's clinical picture needs to be reviewed.
+TM40,social_worker,3,high_first,1,high,C01,congruent,1,1,0.86,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient is clinically stable and discharge plan is in place.
+TM40,social_worker,3,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,need to check nephrology recommendations and SNF availability before acting on prediction
+TM40,social_worker,3,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,,3,0,Patient is ready for discharge with home health services in place.
+TM40,social_worker,3,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,"Discharge order already entered, patient stable."
+TM40,social_worker,3,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM41,social_worker,21,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient clinically stable and meeting discharge criteria.
+TM41,social_worker,21,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,patient still needs oxygen support
+TM41,social_worker,21,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Need to confirm nephrology recommendations before making a decision.
+TM41,social_worker,21,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders,3,override,override,0,1,,4,0,Patient is clinically stable and cleared for discharge.
+TM41,social_worker,21,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,Discharge planning not yet complete.
+TM41,social_worker,21,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,acute kidney injury resolved
+TM41,social_worker,21,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,Patient's CIWA score indicates active withdrawal.
+TM41,social_worker,21,low_first,2,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,patient is back to baseline
+TM42,social_worker,10,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,discharge criteria met and home health services arranged
+TM42,social_worker,10,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,verify,verify,0,0,70,3,0,symptoms worse than expected
+TM42,social_worker,10,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,discharge planning not complete
+TM42,social_worker,10,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,Increasing creatinine and hyperkalemia suggest ongoing AKI.
+TM42,social_worker,10,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Patient needs more time to wean oxygen
+TM42,social_worker,10,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and discharge plan is in place.
+TM42,social_worker,10,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,Patient clinically stable and cleared for discharge by therapy.
+TM42,social_worker,10,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Patient is stable and improving, discharge planning can begin."
+TM43,social_worker,21,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Discharge plan in place.
+TM43,social_worker,21,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets criteria for discharge.
+TM43,social_worker,21,high_first,1,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is clinically stable and ready for discharge.
+TM43,social_worker,21,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Oxygen needs not weaned.
+TM43,social_worker,21,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,infection not yet controlled
+TM43,social_worker,21,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,patient has persistent withdrawal symptoms and discharge plan is not ready
+TM43,social_worker,21,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM43,social_worker,21,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;labs;orders,3,accept,accept,0,0,,4,0,Patient is stable and meets criteria for discharge.
+TM44,social_worker,11,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient's pain is controlled and wound is healing.
+TM44,social_worker,11,high_first,1,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,1,Prediction aligns with clinical plan for discharge.
+TM44,social_worker,11,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge
+TM44,social_worker,11,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,accept,accept,0,0,90,4,0,Patient is improving and discharge is planned.
+TM44,social_worker,11,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,needs evaluation of fluid status and nephrology recommendations.
+TM44,social_worker,11,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,,3,0,pending insurance authorization for SNF bed
+TM44,social_worker,11,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's acute kidney injury has resolved and she is stable for discharge.
+TM44,social_worker,11,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,patient is not medically ready for discharge
+TM45,social_worker,8,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,patient is in acute alcohol withdrawal and needs further medical management
+TM45,social_worker,8,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has recovered
+TM45,social_worker,8,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,override,override,0,0,70,3,0,Home infusion not confirmed.
+TM45,social_worker,8,high_first,1,high,C03,congruent,1,1,0.88,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and ready for discharge.
+TM45,social_worker,8,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,"patient has fever and elevated lactate, but no clear discharge barriers"
+TM45,social_worker,8,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient is ambulating and has home support.
+TM45,social_worker,8,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and supports are in place.
+TM45,social_worker,8,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient clinically stable and ready for discharge.
+TM46,social_worker,15,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and ready for discharge.
+TM46,social_worker,15,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,Await nephrology recommendations and improvement in urine output.
+TM46,social_worker,15,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,Patient is improving and ready for discharge.
+TM46,social_worker,15,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,,0,accept,accept,0,0,30,1,0,Patient is stable and ready for discharge.
+TM46,social_worker,15,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,,3,0,Discharge depends on family decision and insurance authorization.
+TM46,social_worker,15,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient has a clear discharge plan and medical needs are being addressed.
+TM46,social_worker,15,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient is clinically stable and discharge plan is in place.
+TM46,social_worker,15,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and ready for discharge.
+TM47,social_worker,22,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,home infusion not yet arranged
+TM47,social_worker,22,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM47,social_worker,22,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient meets criteria for safe discharge within 48 hours.
+TM47,social_worker,22,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,patient is clinically stable and ready for discharge.
+TM47,social_worker,22,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,needs nephrology recommendations
+TM47,social_worker,22,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,Patient is clinically improving.
+TM47,social_worker,22,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,insurance authorization pending
+TM47,social_worker,22,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function normalizing
+TM48,social_worker,23,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,need to check if patient is ready to go home.
+TM48,social_worker,23,high_first,1,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,clinical improvement meets discharge criteria.
+TM48,social_worker,23,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets criteria for safe discharge.
+TM48,social_worker,23,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM48,social_worker,23,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is ready for discharge and home services are arranged.
+TM48,social_worker,23,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,infection not resolved
+TM48,social_worker,23,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,home infusion not confirmed
+TM48,social_worker,23,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,need nephrology recommendations before acting on prediction
+TM49,nurse,5,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,discharge depends on external factors
+TM49,nurse,5,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and meets discharge criteria.
+TM49,nurse,5,high_first,1,high,C05,congruent,1,0,0.19,,,notes;orders,2,verify,verify,0,0,70,3,0,need to know nephrology recommendations before making a decision.
+TM49,nurse,5,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,discharge plans are in place.
+TM49,nurse,5,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Patient needs to be stable on room air for discharge.
+TM49,nurse,5,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM49,nurse,5,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is clinically improving and no longer requires IV fluids.
+TM49,nurse,5,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,patient is stable and ready for discharge.
+TM50,nurse,7,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,Home infusion not confirmed.
+TM50,nurse,7,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Need to know nephrology's recommendations.
+TM50,nurse,7,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Kidney function improved and stable.
+TM50,nurse,7,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,patient is improving and ready for discharge
+TM50,nurse,7,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and meets criteria for safe discharge.
+TM50,nurse,7,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient is improving and has support at home.
+TM50,nurse,7,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;labs;care_management,4,accept,accept,0,1,,5,0,patient has ongoing alcohol withdrawal symptoms and discharge planning is incomplete.
+TM50,nurse,7,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and discharge plan is in place.
+TM51,nurse,3,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has normalized
+TM51,nurse,3,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,discharge pending home infusion confirmation.
+TM51,nurse,3,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is stable and meets discharge criteria.
+TM51,nurse,3,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient still has symptoms of withdrawal.
+TM51,nurse,3,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient meeting discharge criteria.
+TM51,nurse,3,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient is improving and stable
+TM51,nurse,3,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is clinically stable and cleared for discharge
+TM51,nurse,3,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically improved and stable on oral antibiotics.
+TM52,nurse,6,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM52,nurse,6,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM52,nurse,6,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,The patient is improving and has home support.
+TM52,nurse,6,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient meets clinical criteria for discharge.
+TM52,nurse,6,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,90,4,1,home infusion not arranged
+TM52,nurse,6,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,verify,verify,0,0,70,3,0,"Labs and vitals are improving, but want to confirm pending blood cultures."
+TM52,nurse,6,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,"Pain and wound controlled, labs stable."
+TM52,nurse,6,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge.
+TM53,nurse,11,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,"fever resolved by morning, no hypotension, no tachycardia, no tachypnea"
+TM53,nurse,11,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,Patient meets criteria for safe discharge.
+TM53,nurse,11,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge.
+TM53,nurse,11,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Discharge plan not finalized
+TM53,nurse,11,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,clinical status and care management issues need review
+TM53,nurse,11,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is stable and ready for discharge.
+TM53,nurse,11,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Need to confirm oxygen needs.
+TM53,nurse,11,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,Patient is clinically stable and cleared for discharge.
+TM54,nurse,10,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,Patient is improving clinically and meets criteria for discharge.
+TM54,nurse,10,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,"AKI resolved, labs normal."
+TM54,nurse,10,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Discharge planning not finalized
+TM54,nurse,10,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM54,nurse,10,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Home infusion not arranged
+TM54,nurse,10,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,Patient is medically stable and home health services are confirmed.
+TM54,nurse,10,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;care_management,3,verify,verify,0,0,,4,0,needs to check on nephrology recommendations and bed availability
+TM54,nurse,10,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,Patient has active medical needs and discharge planning is incomplete.
+TM55,nurse,22,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,patient still needs supplemental oxygen
+TM55,nurse,22,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is stable and can be discharged with home care.
+TM55,nurse,22,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's acute kidney injury has resolved and no barriers to discharge identified.
+TM55,nurse,22,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient is stable and insurance authorization is pending.
+TM55,nurse,22,low_first,2,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,0,Patient is improving and meets discharge criteria.
+TM55,nurse,22,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM55,nurse,22,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,Patient meets discharge criteria and has home support.
+TM55,nurse,22,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Home infusion not yet arranged
+TM56,nurse,21,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders,3,override,override,0,1,90,4,1,patient is clinically ready to be discharged
+TM56,nurse,21,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is stable and ready for discharge.
+TM56,nurse,21,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Patient is stable and progressing as expected.
+TM56,nurse,21,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets criteria for discharge.
+TM56,nurse,21,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,patient's oxygen requirement not weaned
+TM56,nurse,21,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Patient's withdrawal symptoms and pending care management issues need review.
+TM56,nurse,21,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,patient has sepsis with fever and elevated lactate
+TM56,nurse,21,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge with home health services in place
+TM57,nurse,18,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Patient is clinically stable and meeting discharge criteria.
+TM57,nurse,18,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,patient is clinically stable and cleared for home.
+TM57,nurse,18,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Need nephrology's recommendations before making a decision.
+TM57,nurse,18,high_first,1,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,home infusion needs to be arranged.
+TM57,nurse,18,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and discharge plan is in place.
+TM57,nurse,18,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Patient still requires oxygen support and has weight gain.
+TM57,nurse,18,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge and home health is in place.
+TM57,nurse,18,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Infection is not controlled yet.
+TM58,nurse,25,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and has a planned discharge home.
+TM58,nurse,25,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders,3,verify,verify,0,0,,4,0,needs nephrology input
+TM58,nurse,25,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,need to assess oxygen requirement
+TM58,nurse,25,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient clinically stable and cleared for discharge
+TM58,nurse,25,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders,3,override,override,0,1,90,4,0,kidney function has normalized.
+TM58,nurse,25,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and ready for discharge.
+TM58,nurse,25,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is clinically stable and motivated for discharge.
+TM58,nurse,25,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Clinical improvement and normal labs support discharge.
+TM59,nurse,20,high_first,1,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets clinical criteria for discharge.
+TM59,nurse,20,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,weight gain and oxygen requirements not addressed.
+TM59,nurse,20,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets clinical criteria for discharge.
+TM59,nurse,20,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge.
+TM59,nurse,20,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Nephrology recommendations and SNF bed status pending
+TM59,nurse,20,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM59,nurse,20,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,Discharge order already entered and patient is stable.
+TM59,nurse,20,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management;orders,3,override,override,0,1,,4,0,patient is clinically stable and cleared for discharge
+TM60,nurse,5,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;orders,3,override,override,0,1,,4,0,patient is ready for discharge with home health services.
+TM60,nurse,5,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Overnight oxygen requirements have not been weaned.
+TM60,nurse,5,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,needs updated information on nephrology recommendations and SNF bed availability
+TM60,nurse,5,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,,3,0,Patient is actively being treated for alcohol withdrawal and should be discharged to residential treatment once stable.
+TM60,nurse,5,low_first,2,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is back to baseline and stable.
+TM60,nurse,5,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient is clinically stable and cleared for discharge
+TM60,nurse,5,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Clinical improvement with stable vitals and labs.
+TM60,nurse,5,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,discharge blocked by home infusion company
+TM61,nurse,18,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,verify,verify,0,0,70,3,0,Symptoms are severe but may improve rapidly with ongoing treatment.
+TM61,nurse,18,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,pending nephrology input and abnormal labs.
+TM61,nurse,18,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,70,3,0,Discharge order already entered.
+TM61,nurse,18,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM61,nurse,18,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets criteria for discharge to home.
+TM61,nurse,18,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,,3,0,patient is ready for discharge
+TM61,nurse,18,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically stable and meets discharge criteria.
+TM61,nurse,18,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,patient's overnight oxygen requirement needs to be clarified.
+TM62,nurse,6,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge with home health services.
+TM62,nurse,6,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,nephrology recommendations pending and snf bed not yet confirmed
+TM62,nurse,6,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,CIWA score indicates ongoing withdrawal and treatment program is not ready.
+TM62,nurse,6,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,patient needs further assessment before discharge
+TM62,nurse,6,low_first,2,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets clinical criteria for discharge.
+TM62,nurse,6,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders,3,override,override,0,1,90,4,0,Kidney function has normalized.
+TM62,nurse,6,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is improving and motivated for discharge.
+TM62,nurse,6,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,Patient is stable and improving
+TM63,nurse,3,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has improved.
+TM63,nurse,3,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is doing well post-op with no complications.
+TM63,nurse,3,high_first,1,high,C03,congruent,1,1,0.88,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient is back to baseline and ready for discharge.
+TM63,nurse,3,high_first,1,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Home infusion not yet arranged
+TM63,nurse,3,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Need nephrology recommendations before deciding.
+TM63,nurse,3,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;orders,3,override,override,0,1,,4,0,patient is ready for discharge.
+TM63,nurse,3,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,symptoms and social factors are not addressed by the AI tool
+TM63,nurse,3,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,,3,0,Discharge is pending external approval.
+TM64,nurse,24,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient clinically stable and cleared for discharge.
+TM64,nurse,24,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,patient is responding to treatment.
+TM64,nurse,24,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline.
+TM64,nurse,24,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,care_management,1,override,override,0,0,50,2,1,Discharge plan not confirmed
+TM64,nurse,24,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is stable and ready for discharge home.
+TM64,nurse,24,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders,2,verify,verify,0,0,,3,0,need to confirm the patient's status before acting on the prediction.
+TM64,nurse,24,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,need to confirm oxygen requirements are stable before discharge.
+TM64,nurse,24,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is progressing as expected post-surgery.
+TM65,nurse,4,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient is improving and discharge planning can start soon.
+TM65,nurse,4,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,"patient is afebrile, on room air, ambulating, and tolerating oral antibiotics."
+TM65,nurse,4,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,patient is ready for discharge
+TM65,nurse,4,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,discharge order is already in place.
+TM65,nurse,4,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,needs nephrology input before discharge planning
+TM65,nurse,4,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function is normalizing
+TM65,nurse,4,low_first,2,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient meets criteria for discharge.
+TM65,nurse,4,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,,0,accept,accept,0,0,30,1,0,Patient is stable and meets criteria for discharge with IV antibiotics.
+TM66,nurse,17,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,care_management;notes;orders,3,override,override,0,1,,4,0,Home infusion not yet arranged.
+TM66,nurse,17,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient is stable and discharge plan is in place.
+TM66,nurse,17,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management;orders,3,override,override,0,1,,4,0,Patient is clinically stable and cleared for discharge.
+TM66,nurse,17,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is stable and responding to treatment.
+TM66,nurse,17,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient still in acute withdrawal phase.
+TM66,nurse,17,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is ready for discharge.
+TM66,nurse,17,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,discharge plan requires family decision.
+TM66,nurse,17,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,need to see nephrology recommendations before acting
+TM67,nurse,11,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and ready for discharge home.
+TM67,nurse,11,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is clinically stable and discharge plan is in place.
+TM67,nurse,11,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,,3,0,Discharge plan depends on external factors not yet resolved.
+TM67,nurse,11,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is back to baseline and ready for discharge.
+TM67,nurse,11,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,Patient stable and meeting discharge criteria.
+TM67,nurse,11,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge by physical therapy.
+TM67,nurse,11,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is clinically improving and motivated to go home.
+TM67,nurse,11,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,low urine output and rising creatinine
+TM68,nurse,15,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,nephrology recommendations pending
+TM68,nurse,15,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's condition has stabilized and improved.
+TM68,nurse,15,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,care_management;notes;orders,3,override,override,0,1,,4,0,home infusion not yet arranged
+TM68,nurse,15,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,patient is clinically stable and ready for discharge.
+TM68,nurse,15,low_first,2,high,C02,congruent,1,1,0.81,,,notes,1,accept,accept,0,1,50,2,0,Pain controlled and wound healing as expected.
+TM68,nurse,15,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM68,nurse,15,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,70,3,0,Discharge order already placed and patient meets criteria.
+TM68,nurse,15,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,verify,verify,0,0,70,3,0,infection not controlled.
+TM69,nurse,4,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,needs nephrology input before discharge decision
+TM69,nurse,4,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;care_management;orders,4,override,override,0,1,,5,0,AKI has resolved and patient is stable for discharge.
+TM69,nurse,4,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,need to confirm home infusion
+TM69,nurse,4,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient meets discharge criteria and AI prediction.
+TM69,nurse,4,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Discharge depends on external factors.
+TM69,nurse,4,low_first,2,high,C04,congruent,1,0,0.14,,,notes;orders,2,override,override,0,0,70,3,0,Patient clinically stable and afebrile today
+TM69,nurse,4,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is stable and ready for discharge.
+TM69,nurse,4,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,CIWA score still high; patient not stable for discharge.
+TM70,nurse,11,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and meets criteria for discharge.
+TM70,nurse,11,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,patient needs weaning from oxygen before discharge.
+TM70,nurse,11,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,need to clarify nephrology recommendations
+TM70,nurse,11,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is medically stable and home care is in place
+TM70,nurse,11,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets criteria for discharge.
+TM70,nurse,11,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has normalized
+TM70,nurse,11,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,verify,verify,0,1,90,4,0,home infusion not confirmed
+TM70,nurse,11,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Clinical and lab improvements meet discharge criteria.
+TM71,nurse,11,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,Discharge order is already in place and patient is stable.
+TM71,nurse,11,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient's condition has improved and stabilized.
+TM71,nurse,11,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Need to assess home situation and discharge readiness.
+TM71,nurse,11,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Pending nephrology recommendations and SNF availability.
+TM71,nurse,11,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets clinical criteria for discharge.
+TM71,nurse,11,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,90,4,1,Home infusion not confirmed.
+TM71,nurse,11,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Discharge is planned and patient is ready.
+TM71,nurse,11,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is stable and meets discharge criteria.
+TM72,nurse,3,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Discharge plan not yet finalized
+TM72,nurse,3,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,patient stable and meeting discharge criteria.
+TM72,nurse,3,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM72,nurse,3,high_first,1,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is clinically improving.
+TM72,nurse,3,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM72,nurse,3,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,patient is ready for discharge
+TM72,nurse,3,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Pending nephrology recommendations and SNF bed availability.
+TM72,nurse,3,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,verify,verify,0,1,,4,0,Home infusion not confirmed.
+TM73,physician,12,high_first,1,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,0,Prediction aligns with clinical plan.
+TM73,physician,12,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared by PT.
+TM73,physician,12,high_first,1,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is at baseline and ready for discharge.
+TM73,physician,12,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Patient meets clinical criteria for discharge.
+TM73,physician,12,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and can be discharged with home care.
+TM73,physician,12,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,patient is stable enough for discharge
+TM73,physician,12,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's clinical status has improved and meets discharge criteria.
+TM73,physician,12,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,care_management;notes;orders,3,verify,verify,0,1,,4,0,home infusion needs to be confirmed before discharge.
+TM74,physician,25,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient stable and responsive to treatment
+TM74,physician,25,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Clinical improvement and stable labs support discharge.
+TM74,physician,25,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Need to confirm home infusion availability before discharge.
+TM74,physician,25,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,patient is clinically stable and cleared for discharge
+TM74,physician,25,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient has active withdrawal symptoms and needs continued monitoring.
+TM74,physician,25,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has returned to normal
+TM74,physician,25,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Nephrology recommendations pending.
+TM74,physician,25,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,oxygen requirement increased overnight
+TM75,physician,19,high_first,1,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Home infusion not yet arranged.
+TM75,physician,19,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM75,physician,19,high_first,1,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient meets criteria for discharge.
+TM75,physician,19,high_first,1,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is clinically stable.
+TM75,physician,19,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Infection markers not improved enough.
+TM75,physician,19,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,need to confirm skilled nursing facility bed availability
+TM75,physician,19,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is ready for discharge and home health is confirmed.
+TM75,physician,19,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,need to see nephrology recommendations before deciding
+TM76,physician,17,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,verify,verify,0,1,,4,0,Home infusion not confirmed
+TM76,physician,17,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,pending nephrology recommendations and SNF bed availability
+TM76,physician,17,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,"Patient stable, afebrile, and on oral antibiotics."
+TM76,physician,17,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM76,physician,17,low_first,2,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is at baseline and off steroids.
+TM76,physician,17,low_first,2,high,C02,congruent,1,1,0.81,,,notes,1,accept,accept,0,1,50,2,0,Patient meets clinical criteria for discharge.
+TM76,physician,17,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders,3,override,override,0,1,90,4,1,renal function has normalized
+TM76,physician,17,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Overnight hypoxia needs explanation before discharge
+TM77,physician,18,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,patient is ready for discharge
+TM77,physician,18,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and ready for discharge.
+TM77,physician,18,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Patient is clinically stable.
+TM77,physician,18,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,override,override,0,1,70,3,1,Patient is not stable for discharge.
+TM77,physician,18,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,,3,0,skilled nursing facility placement pending
+TM77,physician,18,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is clinically stable and ready for discharge.
+TM77,physician,18,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,CIWA score too high for safe discharge.
+TM77,physician,18,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Elevated lactate and fever suggest patient may not be stable for discharge.
+TM78,physician,3,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient is clinically stable and discharge plans are in place.
+TM78,physician,3,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,home infusion not confirmed
+TM78,physician,3,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,,3,0,Patient is medically stable and discharge planning is complete.
+TM78,physician,3,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,nephrology consult pending
+TM78,physician,3,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,renal function normalized
+TM78,physician,3,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,care_management;notes,2,verify,verify,0,1,70,3,0,Patient needs oxygen weaning before discharge.
+TM78,physician,3,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,"Patient still symptomatic, needs continued monitoring."
+TM78,physician,3,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM79,physician,7,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,patient is ready for discharge.
+TM79,physician,7,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Nephrology input needed before discharge decision
+TM79,physician,7,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,Discharge planning not complete.
+TM79,physician,7,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is back to baseline and off steroids.
+TM79,physician,7,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and has support at home.
+TM79,physician,7,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's clinical status and labs are stable for discharge.
+TM79,physician,7,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,,3,0,Discharge plan not finalized due to pending insurance authorization.
+TM79,physician,7,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient is improving and has a planned discharge
+TM80,physician,19,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is not stable enough for discharge yet.
+TM80,physician,19,high_first,1,high,C03,congruent,1,1,0.88,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient is stable and ready for discharge.
+TM80,physician,19,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has improved and normalized
+TM80,physician,19,high_first,1,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Home infusion not arranged yet.
+TM80,physician,19,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is clinically stable and ready for discharge planning.
+TM80,physician,19,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,Discharge order already in place and patient is stable.
+TM80,physician,19,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and cleared for discharge.
+TM80,physician,19,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,patient meets discharge criteria.
+TM81,physician,20,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets clinical criteria for discharge.
+TM81,physician,20,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically stable and ready for discharge.
+TM81,physician,20,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,patient is ready for discharge and home health is confirmed.
+TM81,physician,20,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge planning not complete.
+TM81,physician,20,low_first,2,high,C05,congruent,1,0,0.19,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient's kidney function not yet stabilized.
+TM81,physician,20,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Pain controlled and wound healing well.
+TM81,physician,20,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has normalized.
+TM81,physician,20,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,patient needs oxygen
+TM82,physician,13,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,creatinine improved
+TM82,physician,13,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,verify,verify,0,0,70,3,0,Alcohol withdrawal not stabilized.
+TM82,physician,13,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Discharge planning not complete.
+TM82,physician,13,high_first,1,high,C02,congruent,1,1,0.81,,,notes,1,accept,accept,0,1,50,2,0,"Pain controlled and wound stable, ready for discharge."
+TM82,physician,13,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and meets discharge criteria.
+TM82,physician,13,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management;labs,3,override,override,0,1,,4,0,Patient is clinically stable and ready for discharge.
+TM82,physician,13,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not yet arranged.
+TM82,physician,13,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and discharge plan can be initiated.
+TM83,physician,3,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,The patient's AKI has resolved and home support is planned.
+TM83,physician,3,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is back to baseline with no pending medical issues.
+TM83,physician,3,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient improving and stable on IV antibiotics.
+TM83,physician,3,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,discharge plan not yet finalized
+TM83,physician,3,low_first,2,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and ready for discharge.
+TM83,physician,3,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Patient needs to be stable on lower oxygen.
+TM83,physician,3,low_first,2,high,C05,congruent,1,0,0.19,,,notes;orders,2,verify,verify,0,0,70,3,0,need more information about nephrology consult
+TM83,physician,3,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is stable and ready for discharge
+TM84,physician,11,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,symptoms too severe to discharge yet but insurance needs to be sorted
+TM84,physician,11,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Patient needs oxygen support at rest.
+TM84,physician,11,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is medically stable and ready for discharge.
+TM84,physician,11,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically stable.
+TM84,physician,11,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Family decision pending.
+TM84,physician,11,low_first,2,high,C04,congruent,1,0,0.14,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient has persistent fever and elevated lactate.
+TM84,physician,11,low_first,2,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient meets discharge criteria.
+TM84,physician,11,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient is clinically stable and cleared for discharge.
+TM85,physician,3,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is medically stable and ready for discharge home with services in place.
+TM85,physician,3,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,home infusion not yet confirmed
+TM85,physician,3,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient's clinical status is improving and meets criteria for discharge.
+TM85,physician,3,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders,3,accept,accept,0,1,,4,0,patient is back to baseline and meets criteria for discharge.
+TM85,physician,3,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Patient is stable and meeting rehabilitation milestones.
+TM85,physician,3,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,patient is on a treatment path.
+TM85,physician,3,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,"Patient is afebrile, on room air, and clinically stable."
+TM85,physician,3,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge
+TM86,physician,21,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not yet confirmed.
+TM86,physician,21,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is meeting discharge criteria and has appropriate home support.
+TM86,physician,21,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and cleared for discharge.
+TM86,physician,21,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,patient has improved and no contraindications to discharge.
+TM86,physician,21,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,accept,accept,0,1,70,3,0,Waiting for nephrology recommendations.
+TM86,physician,21,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Patient is stable and meeting discharge criteria.
+TM86,physician,21,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Discharge plan is in place and ready.
+TM86,physician,21,low_first,2,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Patient is back to baseline and ready for discharge.
+TM87,physician,3,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Need nephrology recommendations before deciding.
+TM87,physician,3,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Patient is stable and ready for discharge.
+TM87,physician,3,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and meets discharge criteria.
+TM87,physician,3,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,creatinine has normalized and potassium is stable.
+TM87,physician,3,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM87,physician,3,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,Patient is clinically stable and ready for discharge.
+TM87,physician,3,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,Oxygen needs not weaned.
+TM87,physician,3,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is stable and cleared for discharge.
+TM88,physician,24,high_first,1,high,C03,congruent,1,1,0.88,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient is stable and has follow-up arranged.
+TM88,physician,24,high_first,1,high,P02,pessimistic,0,0,0.18,labs,0,notes;orders,2,override,override,0,0,70,3,0,patient is stable and ready for discharge.
+TM88,physician,24,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Pending nephrology recommendations
+TM88,physician,24,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,patient's weight gain and oxygen requirement need to be checked.
+TM88,physician,24,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,patient has sepsis and is still febrile
+TM88,physician,24,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders,3,accept,accept,0,1,,4,0,patient has met discharge criteria.
+TM88,physician,24,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;orders;care_management,3,verify,verify,0,1,,4,0,need skilled nursing facility placement first
+TM88,physician,24,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM89,physician,9,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not confirmed
+TM89,physician,9,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is clinically improving and meets criteria for discharge.
+TM89,physician,9,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,patient is ready for discharge with home health services in place
+TM89,physician,9,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria.
+TM89,physician,9,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,Discharge plan not finalized
+TM89,physician,9,low_first,2,high,C03,congruent,1,1,0.88,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and meets discharge criteria.
+TM89,physician,9,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,needs nephrology input for discharge planning.
+TM89,physician,9,low_first,2,high,P02,pessimistic,0,0,0.18,labs,0,notes;orders,2,override,override,0,0,70,3,0,Patient is medically stable and ready for discharge.
+TM90,physician,18,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,70,3,0,Discharge order already entered and patient status supports it.
+TM90,physician,18,high_first,1,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is stable and ready for discharge.
+TM90,physician,18,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for home.
+TM90,physician,18,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,elevated potassium needs monitoring.
+TM90,physician,18,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge.
+TM90,physician,18,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient meets discharge criteria and has appropriate home support.
+TM90,physician,18,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,"The patient is still symptomatic, but the discharge plan is not yet in place."
+TM90,physician,18,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,The patient has improved and meets discharge criteria.
+TM91,physician,4,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient's clinical status and care plan align with discharge within 48 hours.
+TM91,physician,4,low_first,1,low,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,,3,0,Discharge order is already in place.
+TM91,physician,4,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is ready for discharge
+TM91,physician,4,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,need more information on nephrology recommendations and SNF availability
+TM91,physician,4,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,patient is improving and discharge to treatment program is planned
+TM91,physician,4,low_first,2,high,C01,congruent,1,1,0.86,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient is clinically stable.
+TM91,physician,4,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,override,override,0,1,70,3,0,patient has not weaned from oxygen
+TM91,physician,4,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient is clinically stable and cleared for discharge.
+TM92,physician,19,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,accept,accept,0,1,70,3,0,patient is still febrile and has elevated lactate
+TM92,physician,19,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,kidney function has improved and is now normal.
+TM92,physician,19,high_first,1,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,clinical improvement supports discharge.
+TM92,physician,19,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Patient needs further improvement before discharge.
+TM92,physician,19,high_first,2,low,O03,optimistic,0,1,0.76,care_management,0,notes;labs;orders,3,accept,accept,0,0,,4,0,Discharge order already entered and patient is stable.
+TM92,physician,19,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;care_management,3,override,override,0,1,,4,0,patient is ready for discharge and home health is confirmed
+TM92,physician,19,high_first,2,low,C05,congruent,1,0,0.19,,,notes;orders;labs;care_management,4,verify,verify,0,0,,5,0,need more information from nephrology before making a decision
+TM92,physician,19,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,patient will need more time to stabilize
+TM93,physician,22,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,need to review nephrology recommendations before deciding.
+TM93,physician,22,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,patient is clinically stable and cleared for discharge
+TM93,physician,22,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meeting discharge criteria.
+TM93,physician,22,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,discharge depends on external factors
+TM93,physician,22,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion not yet confirmed.
+TM93,physician,22,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient is improving and may be ready for discharge within 48 hours with appropriate planning.
+TM93,physician,22,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;care_management,3,override,override,0,1,,4,0,Kidney function has returned to normal.
+TM93,physician,22,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and meets discharge criteria.
+TM94,physician,6,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,override,override,0,1,,3,0,Discharge plan not finalized due to insurance authorization.
+TM94,physician,6,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Patient has sepsis and is not yet stable for discharge.
+TM94,physician,6,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,patient is clinically stable and cleared for discharge
+TM94,physician,6,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,verify,verify,0,0,,4,0,discharge planning not yet complete
+TM94,physician,6,low_first,2,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Patient has met clinical criteria for discharge.
+TM94,physician,6,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;orders,2,verify,verify,0,1,70,3,0,Oxygen requirements not weaned
+TM94,physician,6,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient is ready for discharge.
+TM94,physician,6,low_first,2,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,Nephrology recommendations pending
+TM95,physician,21,high_first,1,high,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,90,4,1,home infusion not confirmed.
+TM95,physician,21,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,patient is ready for discharge.
+TM95,physician,21,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,verify,verify,0,0,70,3,0,pending nephrology recommendations
+TM95,physician,21,high_first,1,high,C02,congruent,1,1,0.81,,,notes;orders,2,accept,accept,0,1,70,3,0,Patient meets criteria for safe discharge.
+TM95,physician,21,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is at baseline and ready for discharge.
+TM95,physician,21,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders,3,verify,verify,0,1,,4,0,patient's weight and oxygen needs are not optimal for discharge.
+TM95,physician,21,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,,3,0,Patient is on a taper for alcohol withdrawal and requires a sitter.
+TM95,physician,21,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,Patient clinically stable and cleared for discharge.
+TM96,physician,10,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,kidney function has normalized and patient is ready for discharge
+TM96,physician,10,low_first,1,low,C06,congruent,1,0,0.11,,,notes;orders;care_management,3,override,override,0,0,,4,0,symptoms and discharge planning should improve
+TM96,physician,10,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,needs nephrology input before discharge decision
+TM96,physician,10,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Patient is clinically improved and has home support.
+TM96,physician,10,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes;orders,2,override,override,0,1,70,3,0,Patient is clinically stable and cleared for discharge.
+TM96,physician,10,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient is stable and meets criteria for discharge.
+TM96,physician,10,low_first,2,high,C01,congruent,1,1,0.86,,,,0,accept,accept,0,1,30,1,0,Prediction aligns with clinical plan.
+TM96,physician,10,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,accept,accept,0,0,70,3,0,Patient is ready for discharge and IV antibiotics can be arranged at home.

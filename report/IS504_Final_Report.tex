@@ -54,19 +54,19 @@ H2 used a mixed-effects logistic regression with random intercepts for members a
 
 \subsection{Findings}
 
-\textbf{H1 was supported.} Members opened the critical tab in 94\% of conflicts under low workload and 64\% under high workload (Table 1; Figure 1). The mixed-logit odds ratio was 0.12 (95\% interval 0.07--0.22), and the paired Wilcoxon test gave $p<.001$. Under high workload, members opened 1.9 tabs per case on average (3.5 under low workload) and spent 68 of the 90 seconds on a case. This effect comes from the time limit we built, so it shows that the manipulation worked, not how clinicians would respond to real pressure.
+\textbf{H1 was supported.} Members opened the critical tab in 94\% of conflicts under low workload and 64\% under high workload (Table 1; Figure 1). The mixed-logit odds ratio was 0.12 (95\% interval 0.07--0.22), and the paired Wilcoxon test gave $p<.001$. Under high workload, members opened 1.9 tabs per case on average (3.5 under low workload) and spent 68 of the 90 seconds on a case. The clock-free run (Table 3) reduced checking too, so the access limit contributes as well as the clock. Neither version shows how clinicians would respond to real pressure. The effect appeared in every follow-up run with Mistral and Qwen.
 
 \textbf{H2 was not robustly supported.} Holding workload and congruence fixed, case managers (OR 2.7, 95\% interval 1.3--5.7) and nurses (OR 2.1, 1.0--4.5) had higher odds of appropriate reliance than physicians, and social workers did not differ (Table 2; Figure 2). These contrasts are not corrected for multiple comparisons. The omnibus role test was borderline (GEE, $\chi^2(6)=11.9$, $p=.065$), and the role $\times$ workload interaction was null ($\chi^2(3)=0.6$, $p=.89$).
 
 Overall reliance was 73\% in both blocks, but its components moved in opposite directions. Acceptance of congruent predictions rose from 53\% to 81\%, which is appropriate, while checking of conflicts fell from 94\% to 64\%, which is not. Aggregate rates hide such shifts, which is why RQ2 calls for separate indicators. Scoring also matters: counting verification of a congruent prediction as appropriate raises overall reliance to 84\%, and the high-workload odds ratio becomes 0.50 (0.30--0.83).
 
-\textbf{Robustness.} The first full run, with the earlier prediction wording, gave the same H1 odds ratio (0.11) and a null role-by-workload interaction. With Qwen2.5-7B-Instruct (Qwen Team, 2024), H1 replicated (OR 0.07, 0.04--0.13), but the role pattern changed (Table 3). Nurses (OR 6.2) and social workers (OR 10.6) had higher odds than physicians, case managers did not (OR 0.9), and the role test was significant ($\chi^2(6)=24.0$, $p<.001$). Qwen overrode 46\% of congruent predictions, so its role differences may reflect a decision style rather than better reliance. Finkelstein et al. (2024) reported daily use mainly among social workers and case managers; our main model matches only the case-manager result.
+\textbf{Robustness.} The first full run, with the earlier prediction wording, gave the same H1 odds ratio (0.11) and a null role-by-workload interaction. We then reran the design with 96 members (more precise role tests), a neutral persona without role text, a clock-free workload with at most two chart sections per case, three more 32-member seeds, and two other models (Table 3). H1 replicated in every Mistral run (high-workload odds ratio 0.04--0.19) and in both Qwen2.5-7B-Instruct runs (Qwen Team, 2024; 0.07--0.11). The role pattern did not replicate cleanly. In the six runs with role personas, case managers (OR 1.3--2.7) and nurses (OR 1.5--2.4) had higher point estimates than physicians, but the joint role test fell below .05 in one run only (no clock, $p=.048$; the 96-member run gave $p=.22$). A neutral persona reversed the case-manager contrast (OR 0.59, 0.39--0.91). Qwen differed again: nurses and social workers had higher odds than physicians, and case managers did not. Qwen overrode 45--48\% of congruent predictions, so its role differences may reflect a decision style rather than better reliance. Llama-3.1-8B-Instruct (Llama Team, AI @ Meta, 2024) did not complete the protocol: 144 of 768 cases (19\%) ended at the action cap or the clock, 105 of them in the low-workload block, and those cases count as accept. Its results are in Table 3 but are not interpreted. Finkelstein et al. (2024) reported daily use mainly among social workers and case managers; only the case-manager direction matches in our role-persona runs.
 
 \section{Limitations of the Proposed Solution}
 
-Six limitations matter most, each with a practical remedy.
+Seven limitations matter most, each with a practical remedy.
 
-(1) \emph{Members are language models, not clinicians,} so the results describe model behavior under our prompts. Remedy: run the same protocol with clinicians after IRB approval, powered for the role interaction.
+(1) \emph{Members are language models, not clinicians,} so the results describe model behavior under our prompts, not human reliance. No clinicians took part, so this project provides no human validation. Remedy: a later study with clinicians, after IRB approval, would be the necessary test before any claim about real staff.
 
 (2) \emph{The workload effect depends on the chosen time limit and tab costs,} and real workload also includes interruptions and handoffs. Remedy: calibrate the costs against time-motion data and test the indicators on de-identified audit logs (Arndt et al., 2017).
 
@@ -74,19 +74,21 @@ Six limitations matter most, each with a practical remedy.
 
 (4) \emph{The scoring rule drives the overall rate} (73\% versus 84\%). Remedy: pre-specify the rule with clinicians and report both versions.
 
-(5) \emph{The role pattern changed between models.} Remedy: test several models, and a human comparison group where possible, before drawing role conclusions.
+(5) \emph{The role pattern changed with the model and the persona wording.} Remedy: test several models and persona designs under one pre-registered role test before drawing role conclusions. Human validation lies outside this project.
 
-(6) \emph{Power is limited.} With 32 members and 256 decisions, role-by-workload interactions are imprecise, and a null interaction is not evidence of no effect. Remedy: recruit more members and pre-register the role contrasts.
+(6) \emph{Power is limited.} Even with 96 members (768 decisions) the joint role test was not significant (p = .22), so role differences are exploratory. Remedy: add members and cases per member, and pre-register the role contrasts.
+
+(7) \emph{Serving and completion can silently change results.} In our first follow-up attempt, three jobs shared one model server, and one model left 19\% of its cases unfinished. Remedy: log the requests each server answers and check every run's completion rate before analysis.
 
 \section{Conclusions}
 
 \subsection{Real-world application}
 
-A hospital deploying an EHR discharge prediction should monitor reliance by case type rather than with one rate. In our simulation the overall rate stayed at 73\%, while checking of conflicts fell from 94\% to 64\%. Two indicators would have caught this: the share of conflicting predictions where the decisive chart section was opened, and the share of correct predictions accepted. Both can be computed from audit logs once validated, and both should be reported by patient group, since an algorithm used to manage population health showed racially biased errors (Obermeyer et al., 2019). Role-specific training should wait until role differences replicate with clinicians.
+A hospital deploying an EHR discharge prediction should monitor reliance by case type rather than with one rate. In our simulation the overall rate stayed at 73\%, while checking of conflicts fell from 94\% to 64\%. Two indicators would have caught this: the share of conflicting predictions where the decisive chart section was opened, and the share of correct predictions accepted. Both can be computed from audit logs once validated, and both should be reported by patient group, since an algorithm used to manage population health showed racially biased errors (Obermeyer et al., 2019). Role-specific training should wait until role differences replicate across models, persona wording, and clinicians.
 
 \subsection{What we learned}
 
-Three difficulties stood out. Defining appropriate reliance was the hardest step: it depends on clinical criteria we wrote ourselves, and one scoring choice moved overall reliance between 73\% and 84\%. Aggregate measures hide opposing changes, so monitoring must report components separately. A simulation can isolate a mechanism but not estimate its real-world size: the workload effect is the effect of the limit we chose. Our first diagnosis was also wrong, since the wording change we made after the first full run did not alter the behavior we targeted. Model choice mattered too: in a pilot, a 7B model often accepted predictions after opening the critical tab.
+Four difficulties stood out. Defining appropriate reliance was the hardest step: it depends on clinical criteria we wrote ourselves, and one scoring choice moved overall reliance between 73\% and 84\%. Aggregate measures hide opposing changes, so monitoring must report components separately. A simulation can isolate a mechanism but not estimate its real-world size: the workload effect is the effect of the limit we chose. Our first diagnosis was also wrong, since the wording change we made after the first full run did not alter the behavior we targeted. Model choice mattered too: in a pilot, a 7B model often accepted predictions after opening the critical tab. A fourth difficulty was serving: in our first follow-up attempt, three jobs shared a node and one model server answered all of them, which only the per-server request counts revealed.
 
 \section{Contributions of Participants}
 
@@ -135,23 +137,26 @@ All members & 73\% & 73\% & 94\% & 64\% & 28\% & 49\% \\
 
 \begin{table}[H]
 \centering
-\caption{Robustness: the same design run with two models. Odds ratios come from the mixed-effects models with approximate 95\% intervals. The role omnibus and interaction tests are GEE Wald tests.}
-\begin{tabular}{lcc}
+\footnotesize
+\caption{Follow-up runs with the same serving setup as the main study (A100, default attention). Checked is the share of conflicting cases in which the critical chart section was opened, low / high block. H1 is the high-workload odds ratio for checking conflicts. Case manager and nurse odds ratios are against physicians, from the mixed-effects models. Role $p$ is the GEE omnibus test. Capped counts cases that ended at the action cap or the clock; they are scored as accept.}
+{\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4in}cccccc@{}}
 \toprule
-Quantity & Mistral (main) & Qwen2.5-7B \\
+Run & \shortstack{Checked\\(\%)} & \shortstack{H1 OR\\(95\% CI)} & \shortstack{Case manager\\OR (95\% CI)} & \shortstack{Nurse\\OR (95\% CI)} & \shortstack{Role\\$p$} & \shortstack{Capped\\/ cases} \\
 \midrule
-H1: high-workload OR, checking conflicts (95\% interval) & 0.12 (0.07--0.22) & 0.07 (0.04--0.13) \\
-H1: paired Wilcoxon test, member-level checking & $p<.001$ & $p<.001$ \\
-OR, case manager vs physician (95\% interval) & 2.7 (1.3--5.7) & 0.9 (0.4--2.1) \\
-OR, nurse vs physician (95\% interval) & 2.1 (1.0--4.5) & 6.2 (2.6--15.0) \\
-OR, social worker vs physician (95\% interval) & 1.2 (0.6--2.2) & 10.6 (4.4--25.4) \\
-H2: role omnibus test, GEE $\chi^2(6)$ & 11.9, $p=.065$ & 24.0, $p<.001$ \\
-H2: role $\times$ workload interaction, $\chi^2(3)$ & 0.6, $p=.89$ & 4.6, $p=.20$ \\
-Appropriate reliance, low / high block & 73\% / 73\% & 65\% / 47\% \\
-Congruent predictions accepted / overridden & 67\% / 10\% & 47\% / 46\% \\
-Conflicts checked, low / high block & 94\% / 64\% & 92\% / 50\% \\
+Mistral, 32 members (main study) & 94 / 64 & 0.12 (0.07--0.22) & 2.74 (1.30--5.74) & 2.14 (1.03--4.45) & 0.06 & 0 / 256 \\
+Qwen, 32 members (first run) & 92 / 50 & 0.07 (0.04--0.13) & 0.89 (0.39--2.07) & 6.20 (2.56--15.01) & 0.00 & 0 / 256 \\
+Mistral, 96 members & 93 / 68 & 0.15 (0.11--0.21) & 2.26 (1.50--3.42) & 1.57 (1.04--2.37) & 0.22 & 0 / 768 \\
+Mistral, 96, neutral persona & 91 / 69 & 0.19 (0.13--0.27) & 0.59 (0.39--0.91) & 0.97 (0.63--1.49) & 0.37 & 0 / 768 \\
+Mistral, 96, no clock (2 sections) & 92 / 62 & 0.14 (0.10--0.19) & 2.32 (1.51--3.56) & 1.79 (1.17--2.74) & 0.05 & 0 / 768 \\
+Mistral, 32, seed 505 & 94 / 66 & 0.15 (0.09--0.26) & 2.24 (1.05--4.74) & 2.41 (1.11--5.25) & 0.09 & 0 / 256 \\
+Mistral, 32, seed 506 & 94 / 62 & 0.12 (0.07--0.20) & 1.29 (0.64--2.61) & 1.54 (0.71--3.33) & 0.74 & 0 / 256 \\
+Mistral, 32, seed 507 & 98 / 56 & 0.04 (0.02--0.07) & 1.60 (0.80--3.17) & 1.51 (0.76--3.03) & 0.82 & 0 / 256 \\
+Qwen, 32 (repeat on A100) & 91 / 53 & 0.09 (0.05--0.17) & 0.50 (0.21--1.16) & 5.28 (2.15--12.97) & 0.00 & 0 / 256 \\
+Qwen, 96 members & 91 / 59 & 0.11 (0.07--0.15) & 0.33 (0.22--0.52) & 1.99 (1.23--3.23) & 0.08 & 0 / 768 \\
+Llama, 96 members & 100 / 77 & 0.02 (0.02--0.04) & 0.81 (0.56--1.18) & 0.54 (0.37--0.78) & 0.00 & 144 / 768 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \clearpage
@@ -171,6 +176,8 @@ Conflicts checked, low / high block & 94\% / 64\% & 92\% / 50\% \\
 \item Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., \& Stoica, I. (2023). Efficient memory management for large language model serving with PagedAttention. In \emph{Proceedings of the 29th Symposium on Operating Systems Principles} (pp. 611--626). Association for Computing Machinery. \url{https://doi.org/10.1145/3600006.3613165}
 
 \item Liang, K.-Y., \& Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. \emph{Biometrika, 73}(1), 13--22. \url{https://doi.org/10.1093/biomet/73.1.13}
+
+\item Llama Team, AI @ Meta. (2024). \emph{The Llama 3 herd of models} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2407.21783}
 
 \item Mistral AI. (2025). \emph{Mistral-Small-3.2-24B-Instruct-2506} [Large language model]. Hugging Face. \url{https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506}
 

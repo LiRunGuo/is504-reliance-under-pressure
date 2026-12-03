@@ -1,0 +1,6 @@
+,value
+verification_rate_conflicts_overall,0.7734375
+verification_rate_conflicts_low,0.921875
+verification_rate_conflicts_high,0.625
+accept_rate_by_role,"{'physician': 0.344, 'case_manager': 0.406, 'social_worker': 0.286, 'nurse': 0.318}"
+override_rate_by_role,"{'physician': 0.354, 'case_manager': 0.292, 'social_worker': 0.484, 'nurse': 0.385}"

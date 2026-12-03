@@ -103,10 +103,12 @@ suite is `scripts/yokota/run_suite.sh`; `code/compare_runs.py` puts the runs sid
 | `mistral96_neutral` | 96 | no role-specific persona text (same experience sampling) | do role effects come from the persona wording? |
 | `mistral96_budget` | 96 | high workload has no clock; at most two chart sections per case | does the workload effect need the time limit, or only the reduced access to tabs? |
 | `mistral32_seed505`, `_506`, `_507` | 32 each | different seeds: other personas, block orders and case assignments | how much do H1 and H2 vary across simulated populations? |
-| `llama96` | 96 | model: Llama-3.1-8B-Instruct | does the result hold in a third model family? |
+| `llama96` | 96 | model: Llama-3.1-8B-Instruct | does the result hold in a third model family? Not completed: 144 of 768 cases ended at the action cap or the clock (scored as accept), so its role results are not interpreted |
 | `qwen96` | 96 | model: Qwen2.5-7B-Instruct | second model at the same size as the Mistral runs |
 
 Serving. Follow-up runs use the A100 and vLLM's default attention backend, as the main study did. Each job starts its own server on a free port, waits until that server answers with the expected model, and writes the number of requests the server answered for each run to `served.txt`. A first attempt is not used for results. Its three A100 suite jobs shared a node and all used port 8000, so one server (Qwen2.5-7B) answered 8,452 requests, including the requests meant for the Mistral and Llama runs; the Mistral and Llama servers answered none. Two B200 jobs (Llama and Qwen) shared a node in the same way: their decisions agree in 749 of 768 cases, so the results cannot be attributed to either model, and their 102 action-cap cases each are not interpreted. The B200 Mistral runs were not logged with their server, so they are also not used. The main study and the robustness runs each had their own server; their logs show the expected model and about the expected number of requests.
+
+Results of the clean follow-up runs are in `output/followup_summary.csv` and report Table 3. H1 (checking under high workload) replicates in every Mistral and Qwen run. The role contrasts depend on the persona wording and the model.
 
 Notes. (a) The primary scoring rule is the proposal's: accepting is appropriate on congruent cases. The variant
 that counts verify as appropriate is a sensitivity analysis added after the main run and is reported beside it.

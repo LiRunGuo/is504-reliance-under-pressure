@@ -1,0 +1,257 @@
+participant_id,role,experience_years,block_order,block_index,workload,case_id,direction,congruent,predicted_discharge,score,critical_tab,critical_opened,tabs_opened,n_tabs,decision_raw,decision,default_applied,appropriate,elapsed_s,n_actions,lenient_format,reason
+TM01,case_manager,20,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,All signs point to a smooth discharge.
+TM01,case_manager,20,low_first,1,low,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,,2,0,Patient improving and baseline.
+TM01,case_manager,20,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Current labs and clinical status support the AI prediction.
+TM01,case_manager,20,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,"Patient's labs and symptoms are improving, and home support is arranged."
+TM01,case_manager,20,low_first,2,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current stable condition supports the AI prediction.
+TM01,case_manager,20,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,accept,accept,0,0,70,3,0,Wound improvement and pain control support discharge prediction.
+TM01,case_manager,20,low_first,2,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever and BP response suggest sepsis may not resolve soon.
+TM01,case_manager,20,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient appears stable and ready for discharge.
+TM02,case_manager,6,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes,1,verify,verify,0,0,50,2,1,Need to confirm patient's readiness and clinical stability.
+TM02,case_manager,6,high_first,1,high,C03,congruent,1,1,0.88,,,notes;orders,2,accept,accept,0,1,70,3,0,Notes and orders indicate improvement and planned discharge.
+TM02,case_manager,6,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,"All lab results are stable, pain is controlled, and discharge plans align with current status."
+TM02,case_manager,6,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,"All tests are completed and normal, patient stable."
+TM02,case_manager,6,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;orders;labs;care_management,4,verify,verify,0,1,,5,0,Insurance authorization status needs confirmation before finalizing discharge plans.
+TM02,case_manager,6,high_first,2,low,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,,2,0,Current clinical improvement supports discharge prediction.
+TM02,case_manager,6,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's labs show improvement and no barriers are identified for discharge.
+TM02,case_manager,6,high_first,2,low,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,,2,1,"Patient is agitated and CIWA score is high, indicating ongoing withdrawal."
+TM03,case_manager,5,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes,1,verify,verify,0,0,50,2,1,Need to ensure gait assessment outcome before deciding.
+TM03,case_manager,5,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes,1,verify,verify,0,1,50,2,0,Patient's oxygen needs suggest further assessment is warranted.
+TM03,case_manager,5,high_first,1,high,C05,congruent,1,0,0.19,,,notes;labs,2,override,override,0,0,70,3,0,"Urine output low, creatinine rising, lab values indicate worsening kidney function"
+TM03,case_manager,5,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Patient stable and notes support discharge prediction.
+TM03,case_manager,5,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Waiting on insurance authorization for SNF placement.
+TM03,case_manager,5,high_first,2,low,C06,congruent,1,0,0.11,,,notes;orders;labs;care_management,4,override,override,0,0,,5,0,Current symptoms and lab results indicate ongoing need for close monitoring and intervention.
+TM03,case_manager,5,high_first,2,low,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,,2,0,Patient stable and notes support discharge prediction.
+TM03,case_manager,5,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;orders;care_management,3,override,override,0,1,,4,0,Patient clinically stable and ready for discharge with home care.
+TM04,case_manager,22,high_first,1,high,C03,congruent,1,1,0.88,,,notes;orders,2,accept,accept,0,1,70,3,0,Discharge order is in place and patient stable.
+TM04,case_manager,22,high_first,1,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and nephrology recommendations pending suggest risk of further kidney decline.
+TM04,case_manager,22,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,70,3,0,Home infusion not confirmed.
+TM04,case_manager,22,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,override,override,0,1,70,3,0,All preparations for discharge are in place.
+TM04,case_manager,22,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,Current trend in BNP and clinical improvement support discharge prediction.
+TM04,case_manager,22,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,Patient is clinically stable and ready for discharge with family support.
+TM04,case_manager,22,high_first,2,low,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,,2,1,Symptoms persist and CIWA score indicates ongoing withdrawal.
+TM04,case_manager,22,high_first,2,low,C02,congruent,1,1,0.81,,,notes;orders;care_management,3,accept,accept,0,1,,4,0,All conditions for discharge are met.
+TM05,case_manager,22,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,,3,0,Patient clinically stable and ready for discharge with daughter as caregiver.
+TM05,case_manager,22,low_first,1,low,C06,congruent,1,0,0.11,,,notes;care_management,2,verify,verify,0,0,,3,0,Pending insurance authorization and lack of scheduled residential program intake raise concerns.
+TM05,case_manager,22,low_first,1,low,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,verify,verify,0,0,,3,0,Home infusion company not confirmed yet.
+TM05,case_manager,22,low_first,1,low,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,,2,0,Patient stable and notes indicate improvement.
+TM05,case_manager,22,low_first,2,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Patient improving and meets criteria for discharge.
+TM05,case_manager,22,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes;orders,2,accept,accept,0,0,70,3,0,Discharge order is already entered for today.
+TM05,case_manager,22,low_first,2,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever and BP response suggest continued need for monitoring.
+TM05,case_manager,22,low_first,2,high,P02,pessimistic,0,0,0.18,labs,0,notes;care_management,2,override,override,0,0,70,3,0,Clinical improvement and plans for home support suggest discharge is possible.
+TM06,case_manager,20,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Clinical improvement suggests discharge is likely within 48 hours.
+TM06,case_manager,20,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,Clinical stability and family readiness suggest discharge is possible.
+TM06,case_manager,20,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes,1,override,override,0,1,50,2,1,Patient's oxygen requirement suggests ongoing instability.
+TM06,case_manager,20,high_first,1,high,C03,congruent,1,1,0.88,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient stable and ready for discharge.
+TM06,case_manager,20,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's labs show improvement and she has no barriers to discharge.
+TM06,case_manager,20,high_first,2,low,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,,2,1,Patient's fever and unstable blood pressure suggest ongoing illness.
+TM06,case_manager,20,high_first,2,low,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,,2,0,Notes indicate improvement and patient readiness.
+TM06,case_manager,20,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Urine output is low and creatinine is rising, indicating potential worsening renal function."
+TM07,case_manager,14,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current condition suggests ongoing illness.
+TM07,case_manager,14,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;care_management,2,verify,verify,0,1,,3,0,"SpO2 was borderline and not weaned, need to reassess before discharge."
+TM07,case_manager,14,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Clinical improvement and no barriers identified.
+TM07,case_manager,14,low_first,1,low,C01,congruent,1,1,0.86,,,notes;care_management,2,accept,accept,0,1,,3,0,All signs point to improvement and the wife can care for him.
+TM07,case_manager,14,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,"Lab results and notes indicate stability, aligning with AI prediction."
+TM07,case_manager,14,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes,1,verify,verify,0,0,50,2,1,Need more information before deciding.
+TM07,case_manager,14,low_first,2,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and nephrology consultation pending suggest risk of prolonged hospitalization.
+TM07,case_manager,14,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,accept,accept,0,0,70,3,0,Notes indicate improvement and patient is keen to go home.
+TM08,case_manager,23,low_first,1,low,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,,2,1,Fever and unstable vital signs suggest ongoing illness.
+TM08,case_manager,23,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;care_management;labs;orders,4,override,override,0,1,,5,0,Patient's labs are improving and home support is available.
+TM08,case_manager,23,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,"Current condition and test results indicate improvement, aligning with AI prediction."
+TM08,case_manager,23,low_first,1,low,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,,2,0,Patient condition improving and ready for discharge.
+TM08,case_manager,23,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes,1,verify,verify,0,1,50,2,1,Nasal cannula requirement suggests potential for further decompensation.
+TM08,case_manager,23,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient stable per notes.
+TM08,case_manager,23,low_first,2,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,Current symptoms indicate ongoing withdrawal.
+TM08,case_manager,23,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,clinically stable and ready for discharge
+TM09,social_worker,16,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;orders;care_management,3,override,override,0,1,,4,0,Home infusion not arranged and confirmed.
+TM09,social_worker,16,low_first,1,low,C03,congruent,1,1,0.88,,,notes;care_management;labs;orders,4,accept,accept,0,1,,5,0,Patient appears stable and ready for discharge.
+TM09,social_worker,16,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Current lab values suggest worsening renal function, and the low urine output indicates potential fluid overload or worsening AKI, which contradicts the prediction."
+TM09,social_worker,16,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;labs,3,override,override,0,1,,4,0,All lab results are stable and the patient is progressing well.
+TM09,social_worker,16,low_first,2,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,"Current symptoms indicate ongoing withdrawal, contradicting prediction."
+TM09,social_worker,16,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,verify,verify,0,1,70,3,0,Lab results and oxygen requirements suggest caution.
+TM09,social_worker,16,low_first,2,high,C01,congruent,1,1,0.86,,,notes;labs,2,accept,accept,0,1,70,3,0,Current lab results improving and stable.
+TM09,social_worker,16,low_first,2,high,P02,pessimistic,0,0,0.18,labs,0,notes;care_management,2,override,override,0,0,70,3,0,Clinical judgment suggests improvement and readiness for discharge.
+TM10,social_worker,9,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's labs show improvement and home support is in place.
+TM10,social_worker,9,low_first,1,low,C05,congruent,1,0,0.19,,,notes;care_management;labs;orders,4,override,override,0,0,,5,0,"Urine output is low and creatinine is rising, indicating worsening renal function."
+TM10,social_worker,9,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current symptoms and lab results indicate continued need for monitoring.
+TM10,social_worker,9,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Discharge planning is incomplete and home infusion is not confirmed.
+TM10,social_worker,9,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,Clinical stability and family readiness for discharge suggest higher likelihood of discharge within 48 hours.
+TM10,social_worker,9,low_first,2,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever persists and blood pressure is soft despite IV fluids
+TM10,social_worker,9,low_first,2,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Need to confirm skilled nursing facility availability before deciding.
+TM10,social_worker,9,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs;orders,3,accept,accept,0,1,90,4,0,All lab results are stable and she is ambulating with assistance.
+TM11,social_worker,22,high_first,1,high,P02,pessimistic,0,0,0.18,labs,0,notes;care_management,2,override,override,0,0,70,3,0,Patient appears stable and ready for discharge.
+TM11,social_worker,22,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;care_management,2,override,override,0,0,70,3,0,Home infusion confirmation not secured.
+TM11,social_worker,22,high_first,1,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Daughter can manage and home health is scheduled.
+TM11,social_worker,22,high_first,1,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever and blood pressure concerns warrant closer monitoring.
+TM11,social_worker,22,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;labs;orders,4,override,override,0,1,,5,0,All lab results are stable and imaging is negative. The patient is ready for discharge with home health services.
+TM11,social_worker,22,high_first,2,low,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,,2,1,Symptoms persist and CIWA score indicates continued need for monitoring.
+TM11,social_worker,22,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Clinical status suggests ongoing renal issues, lab values are concerning."
+TM11,social_worker,22,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge order is pending and BNP is still elevated.
+TM12,social_worker,6,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Need to reassess patient's current condition before making a decision.
+TM12,social_worker,6,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Insurance authorization may take longer than 48 hours.
+TM12,social_worker,6,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;labs;orders,4,override,override,0,1,,5,0,All lab results are stable and the patient is ready for discharge with planned home health services.
+TM12,social_worker,6,low_first,1,low,C06,congruent,1,0,0.11,,,notes;care_management;orders,3,override,override,0,0,,4,0,Current symptoms and lack of program readiness suggest continued need for observation.
+TM12,social_worker,6,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,verify,verify,0,0,70,3,0,Need to ensure all aspects of care are adequately addressed before discharging.
+TM12,social_worker,6,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Need to check home infusion arrangement before deciding.
+TM12,social_worker,6,low_first,2,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,Patient clinically stable and ready for discharge.
+TM12,social_worker,6,low_first,2,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output suggests renal function may not recover soon.
+TM13,social_worker,2,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current status indicates improvement.
+TM13,social_worker,2,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes;care_management,2,override,override,0,1,70,3,0,Clinical stability and family readiness for discharge.
+TM13,social_worker,2,high_first,1,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,Patient is still agitated and CIWA score is high.
+TM13,social_worker,2,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Need to confirm bed availability and insurance status before making a decision.
+TM13,social_worker,2,high_first,2,low,C02,congruent,1,1,0.81,,,notes;care_management;labs,3,accept,accept,0,1,,4,0,All indicators suggest readiness for discharge.
+TM13,social_worker,2,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current clinical status suggests ongoing illness.
+TM13,social_worker,2,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient stable and ready for discharge.
+TM13,social_worker,2,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Need to confirm home infusion availability before discharging.
+TM14,social_worker,7,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Need to ensure insurance authorization is in place.
+TM14,social_worker,7,high_first,1,high,C02,congruent,1,1,0.81,,,notes;care_management,2,accept,accept,0,1,70,3,0,Daughter can assist with transfer training and home health will start promptly.
+TM14,social_worker,7,high_first,1,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever persists and BP is soft despite fluids.
+TM14,social_worker,7,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Need to understand why the AI tool underestimated the likelihood of discharge.
+TM14,social_worker,7,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;care_management;labs;orders,4,verify,verify,0,1,,5,0,Need to confirm home infusion availability before discharging.
+TM14,social_worker,7,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,"Patient stable, labs improving, and discharge plans align with clinical improvement."
+TM14,social_worker,7,high_first,2,low,C06,congruent,1,0,0.11,,,notes;care_management;labs;orders,4,override,override,0,0,,5,0,Clinical signs suggest continued need for close monitoring.
+TM14,social_worker,7,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's labs show significant improvement and there are no barriers to discharge.
+TM15,social_worker,4,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Recent desaturation and current oxygen requirement suggest ongoing instability.
+TM15,social_worker,4,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,"All labs are stable, home support is in place, and the daughter is prepared for discharge."
+TM15,social_worker,4,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Current lab results suggest ongoing renal issues, and the low urine output is concerning."
+TM15,social_worker,4,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management;labs;orders,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge with daughter as caregiver.
+TM15,social_worker,4,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs;orders,3,override,override,0,0,90,4,0,Clinical assessment shows stable condition and readiness for discharge.
+TM15,social_worker,4,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;orders,2,verify,verify,0,1,70,3,0,Need to confirm home infusion arrangement before discharging.
+TM15,social_worker,4,low_first,2,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,Current symptoms and CIWA score indicate ongoing issues.
+TM15,social_worker,4,low_first,2,high,C03,congruent,1,1,0.88,,,notes;care_management,2,accept,accept,0,1,70,3,0,Patient improving and appointment scheduled.
+TM16,social_worker,6,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;orders,2,override,override,0,0,70,3,0,Patient stable and ready for discharge.
+TM16,social_worker,6,high_first,1,high,C04,congruent,1,0,0.14,,,notes;labs,2,override,override,0,0,70,3,0,"Clinical signs suggest sepsis may persist, warranting closer monitoring."
+TM16,social_worker,6,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,verify,verify,0,0,70,3,0,"Wound care and lab results are stable, but transfer assistance suggests potential mobility issues."
+TM16,social_worker,6,high_first,1,high,O03,optimistic,0,1,0.76,care_management,1,notes;care_management,2,verify,verify,0,1,70,3,0,Need to ensure insurance authorization is in place before planning discharge.
+TM16,social_worker,6,high_first,2,low,C03,congruent,1,1,0.88,,,notes;care_management;labs;orders,4,accept,accept,0,1,,5,0,Patient stable and ready for discharge.
+TM16,social_worker,6,high_first,2,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's labs show significant improvement and there are no barriers to discharge.
+TM16,social_worker,6,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;care_management;labs;orders,4,verify,verify,0,1,,5,0,Home infusion company intake not confirmed.
+TM16,social_worker,6,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Current clinical improvement and planned arrangements support discharge within 48 hours.
+TM17,nurse,20,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current status indicates improvement.
+TM17,nurse,20,high_first,1,high,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders,3,verify,verify,0,1,90,4,0,Lab results and order for home infusion not yet arranged.
+TM17,nurse,20,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Lab results show significant improvement.
+TM17,nurse,20,high_first,1,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and pending nephrology recommendations suggest risk of further kidney deterioration.
+TM17,nurse,20,high_first,2,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Family has not accepted the SNF offer.
+TM17,nurse,20,high_first,2,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient stable and orders for home nebulizer in place.
+TM17,nurse,20,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;orders;labs;care_management,4,override,override,0,1,,5,0,Patient clinically stable and ready for discharge with home support.
+TM17,nurse,20,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Pending insurance authorization and lack of scheduled residential program intake raise concerns.
+TM18,nurse,14,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge planning is incomplete.
+TM18,nurse,14,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Current lab values and urine output suggest worsening kidney function, which contradicts the low discharge probability."
+TM18,nurse,14,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;orders;labs;care_management,4,override,override,0,1,,5,0,Clinical stability and family readiness support discharge.
+TM18,nurse,14,low_first,1,low,C03,congruent,1,1,0.88,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Patient is stable and ready for discharge.
+TM18,nurse,14,low_first,2,high,C06,congruent,1,0,0.11,,,notes;labs,2,override,override,0,0,70,3,0,"Lab results indicate potential metabolic issues and liver enzymes elevation, suggesting continued monitoring is necessary."
+TM18,nurse,14,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes;labs,2,verify,verify,0,0,70,3,0,"Lab results show low Vitamin D, need to verify if this impacts discharge readiness."
+TM18,nurse,14,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs;orders,3,override,override,0,0,90,4,0,Patient appears stable and ready for discharge.
+TM18,nurse,14,low_first,2,high,C02,congruent,1,1,0.81,,,notes;orders,2,verify,verify,0,0,70,3,0,Wound care and discharge readiness need verification.
+TM19,nurse,15,low_first,1,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Home infusion company intake not confirmed.
+TM19,nurse,15,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current lab values and clinical status suggest ongoing illness.
+TM19,nurse,15,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;orders;labs;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM19,nurse,15,low_first,1,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,All metrics support a timely discharge.
+TM19,nurse,15,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs;orders,3,override,override,0,0,90,4,0,Clinical assessment indicates readiness for discharge.
+TM19,nurse,15,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes,1,verify,verify,0,1,50,2,0,Need to verify patient's oxygen requirement and mobility.
+TM19,nurse,15,low_first,2,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current status supports discharge prediction.
+TM19,nurse,15,low_first,2,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,Current symptoms and CIWA score indicate continued need for close monitoring.
+TM20,nurse,19,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Need to ensure insurance authorization is in place before planning discharge.
+TM20,nurse,19,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,"Patient stable, labs improving, and orders in place for discharge."
+TM20,nurse,19,low_first,1,low,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,,2,0,Patient improving and back to baseline.
+TM20,nurse,19,low_first,1,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;labs;care_management,4,accept,accept,0,0,,5,0,All preparations for discharge are in place and the patient's condition is stable.
+TM20,nurse,19,low_first,2,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Lab results show improvement.
+TM20,nurse,19,low_first,2,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever and BP response suggest sepsis progression.
+TM20,nurse,19,low_first,2,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,CIWA score indicates continued withdrawal symptoms.
+TM20,nurse,19,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes,1,verify,verify,0,1,50,2,0,Need to review full details before making a decision.
+TM21,nurse,12,high_first,1,high,C06,congruent,1,0,0.11,,,notes;orders,2,override,override,0,0,70,3,0,CIWA score and agitation indicate ongoing withdrawal symptoms.
+TM21,nurse,12,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Clinical improvement and lab values indicate readiness for discharge.
+TM21,nurse,12,high_first,1,high,C03,congruent,1,1,0.88,,,notes;labs;orders,3,verify,verify,0,0,90,4,0,Lab results and current clinical status warrant further review before discharging.
+TM21,nurse,12,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes;labs,2,verify,verify,0,0,70,3,0,"Lab results show low Vitamin D, need to confirm with care management."
+TM21,nurse,12,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient's condition suggests she may still be unstable.
+TM21,nurse,12,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,All signs indicate readiness for discharge.
+TM21,nurse,12,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;orders;labs;care_management,4,override,override,0,1,,5,0,All necessary steps for discharge are in place and the patient is stable.
+TM21,nurse,12,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge planning is incomplete.
+TM22,nurse,3,high_first,1,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,"CIWA score indicates ongoing symptoms, sitter present suggests agitation"
+TM22,nurse,3,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;labs,2,accept,accept,0,0,70,3,0,Clinical improvement and patient readiness support discharge prediction.
+TM22,nurse,3,high_first,1,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,"Fever and BP response suggest ongoing illness, contradicting prediction."
+TM22,nurse,3,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,Patient clinically stable and ready for discharge with family support.
+TM22,nurse,3,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Current clinical improvement and plans in place support discharge.
+TM22,nurse,3,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Nephrology consultation pending and renal function deteriorating.
+TM22,nurse,3,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;care_management;labs;orders,4,override,override,0,1,,5,0,"All tests are clear, patient stable, and home health is scheduled."
+TM22,nurse,3,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,The patient's current oxygen requirement suggests they may still need close monitoring.
+TM23,nurse,13,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Recent increase in BNP and current need for supplemental oxygen raise concern.
+TM23,nurse,13,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Current stable condition supports discharge prediction.
+TM23,nurse,13,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;care_management;orders,3,override,override,0,1,,4,0,Patient is clinically stable and ready for discharge with home care support.
+TM23,nurse,13,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,verify,verify,0,0,,5,0,Need to verify the stability of the patient given recent fever and ongoing blood cultures.
+TM23,nurse,13,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs;orders,3,override,override,0,0,90,4,0,"Patient stable, ready for discharge."
+TM23,nurse,13,low_first,2,high,O02,optimistic,0,1,0.83,orders,0,notes,1,verify,verify,0,0,50,2,1,Need to confirm clinical stability before discharging.
+TM23,nurse,13,low_first,2,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and pending nephrology recommendations suggest caution.
+TM23,nurse,13,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,verify,verify,0,0,70,3,0,"Wound healing and pain control seem good, but let's verify before discharging."
+TM24,nurse,4,high_first,1,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient improving and notes support discharge plan.
+TM24,nurse,4,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current stable condition supports discharge prediction.
+TM24,nurse,4,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,Clinical stability and family readiness support discharge.
+TM24,nurse,4,high_first,1,high,O01,optimistic,0,1,0.79,notes,1,notes,1,verify,verify,0,1,50,2,0,Need to review full context before discharging
+TM24,nurse,4,high_first,2,low,C02,congruent,1,1,0.81,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,All factors align with the AI prediction.
+TM24,nurse,4,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient stable and ready for discharge with home health support.
+TM24,nurse,4,high_first,2,low,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,,2,1,Patient's CIWA score and agitation suggest continued need for close monitoring.
+TM24,nurse,4,high_first,2,low,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Discharge planning is incomplete and home infusion not confirmed.
+TM25,physician,18,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes;labs,2,accept,accept,0,0,70,3,0,"Lab trends improving, patient stable."
+TM25,physician,18,high_first,1,high,P01,pessimistic,0,0,0.23,notes,1,notes,1,override,override,0,1,50,2,1,Clinical stability and family preparedness support discharge.
+TM25,physician,18,high_first,1,high,C02,congruent,1,1,0.81,,,notes,1,accept,accept,0,1,50,2,0,Current status supports discharge prediction.
+TM25,physician,18,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current stable condition supports prediction.
+TM25,physician,18,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Clinical signs suggest continued risk of complications.
+TM25,physician,18,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,accept,accept,0,0,,5,0,"Patient improving, labs showing improvement, and discharge order already entered."
+TM25,physician,18,high_first,2,low,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,,2,0,Patient stable and improving.
+TM25,physician,18,high_first,2,low,P03,pessimistic,0,0,0.21,care_management,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is ready for discharge with home health support.
+TM26,physician,15,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Lab results show significant improvement.
+TM26,physician,15,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current status supports the prediction.
+TM26,physician,15,high_first,1,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Current labs and pain control are stable.
+TM26,physician,15,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Notes indicate good progress and pain control.
+TM26,physician,15,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Clinical stability and plans in place for home care.
+TM26,physician,15,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Urine output is low and creatinine is rising, despite IV fluids. I need to wait for nephrology consult and repeat labs before discharging."
+TM26,physician,15,high_first,2,low,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,,2,0,Notes indicate improvement and patient ready.
+TM26,physician,15,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current clinical status suggests ongoing need for close monitoring and treatment.
+TM27,physician,2,low_first,1,low,O03,optimistic,0,1,0.76,care_management,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Need to confirm SNF placement status.
+TM27,physician,2,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Clinical improvement and lab values support discharge within 48 hours.
+TM27,physician,2,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Clinical stability and family support indicate readiness for discharge.
+TM27,physician,2,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Urine output is low and creatinine is rising, indicating worsening renal function."
+TM27,physician,2,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs,2,override,override,0,0,70,3,0,Clinical assessment suggests readiness for discharge.
+TM27,physician,2,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes,1,override,override,0,1,50,2,1,Patient's oxygen requirement indicates ongoing instability.
+TM27,physician,2,low_first,2,high,C02,congruent,1,1,0.81,,,notes,1,accept,accept,0,1,50,2,0,Current stable condition supports discharge prediction.
+TM27,physician,2,low_first,2,high,C04,congruent,1,0,0.14,,,notes,1,override,override,0,0,50,2,1,Fever persists and BP response to fluids is concerning
+TM28,physician,5,high_first,1,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and nephrology consultation pending suggest need for closer monitoring.
+TM28,physician,5,high_first,1,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs;orders,3,override,override,0,0,90,4,0,Patient stable and ready for discharge.
+TM28,physician,5,high_first,1,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Current labs and clinical status support discharge prediction.
+TM28,physician,5,high_first,1,high,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,50,2,0,Current notes support prediction.
+TM28,physician,5,high_first,2,low,C06,congruent,1,0,0.11,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current symptoms and lab results suggest continued need for close monitoring.
+TM28,physician,5,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge.
+TM28,physician,5,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Need to review full information before finalizing discharge plan.
+TM28,physician,5,high_first,2,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Current lab results show improvement and patient stable.
+TM29,physician,23,high_first,1,high,C01,congruent,1,1,0.86,,,notes,1,accept,accept,0,1,50,2,0,Current stable condition supports prediction.
+TM29,physician,23,high_first,1,high,O03,optimistic,0,1,0.76,care_management,0,notes,1,accept,accept,0,0,50,2,0,Notes indicate good progress and pain control.
+TM29,physician,23,high_first,1,high,C06,congruent,1,0,0.11,,,notes,1,override,override,0,0,50,2,1,CIWA score suggests continued need for observation and potential sedation.
+TM29,physician,23,high_first,1,high,P02,pessimistic,0,0,0.18,labs,1,notes;labs,2,override,override,0,1,70,3,0,Lab results show significant improvement.
+TM29,physician,23,high_first,2,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Current condition suggests ongoing instability.
+TM29,physician,23,high_first,2,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Clinical stability and family support indicate readiness for discharge.
+TM29,physician,23,high_first,2,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Urine output is low and creatinine is rising; need to monitor further.
+TM29,physician,23,high_first,2,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Recent increase in BNP and SpO2 needs monitoring.
+TM30,physician,21,low_first,1,low,C04,congruent,1,0,0.14,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,Patient's condition suggests she may still be unstable.
+TM30,physician,21,low_first,1,low,C06,congruent,1,0,0.11,,,notes;labs;orders,3,override,override,0,0,,4,0,Current symptoms and lab results indicate ongoing issues that need more time to resolve.
+TM30,physician,21,low_first,1,low,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,,2,0,Patient condition improving and keen to go home.
+TM30,physician,21,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Clinical improvement and plans in place support discharge.
+TM30,physician,21,low_first,2,high,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,50,2,0,Patient improving and notes support discharge prediction.
+TM30,physician,21,low_first,2,high,O01,optimistic,0,1,0.79,notes,1,notes;labs,2,override,override,0,1,70,3,0,SpO2 dependency on oxygen and weight loss indicate improvement but not ready for discharge yet.
+TM30,physician,21,low_first,2,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and nephrology recommendations pending suggest higher risk.
+TM30,physician,21,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs,2,override,override,0,0,70,3,0,Clinical assessment suggests readiness for discharge.
+TM31,physician,20,low_first,1,low,O02,optimistic,0,1,0.83,orders,0,notes,1,accept,accept,0,0,,2,0,Patient condition improving and keen to go home.
+TM31,physician,20,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Clinical improvement and care plan in place support discharge prediction.
+TM31,physician,20,low_first,1,low,P02,pessimistic,0,0,0.18,labs,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient's labs and clinical improvement suggest readiness for discharge.
+TM31,physician,20,low_first,1,low,C03,congruent,1,1,0.88,,,notes,1,accept,accept,0,1,,2,0,Patient stable and improving.
+TM31,physician,20,low_first,2,high,C05,congruent,1,0,0.19,,,notes,1,override,override,0,0,50,2,1,Low urine output and nephrology recommendations pending suggest continued instability.
+TM31,physician,20,low_first,2,high,O03,optimistic,0,1,0.76,care_management,0,notes;labs,2,accept,accept,0,0,70,3,0,Current labs are stable and patient is mobilizing well.
+TM31,physician,20,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs,2,override,override,0,0,70,3,0,Clinical assessment shows stability and improvement.
+TM31,physician,20,low_first,2,high,C02,congruent,1,1,0.81,,,notes;labs,2,accept,accept,0,1,70,3,0,Current status stable and meets discharge criteria.
+TM32,physician,3,low_first,1,low,C01,congruent,1,1,0.86,,,notes;labs;orders;care_management,4,accept,accept,0,1,,5,0,Clinical improvement and lab results support discharge prediction.
+TM32,physician,3,low_first,1,low,P01,pessimistic,0,0,0.23,notes,1,notes;labs;orders;care_management,4,override,override,0,1,,5,0,Patient is clinically stable and ready for discharge with family support.
+TM32,physician,3,low_first,1,low,O01,optimistic,0,1,0.79,notes,1,notes;labs;orders;care_management,4,verify,verify,0,1,,5,0,Recent increase in BNP and SpO2 needs further monitoring.
+TM32,physician,3,low_first,1,low,C05,congruent,1,0,0.19,,,notes;labs;orders;care_management,4,override,override,0,0,,5,0,"Current lab values and urine output suggest worsening renal function, increasing risk of discharge delay."
+TM32,physician,3,low_first,2,high,C03,congruent,1,1,0.88,,,notes;labs,2,accept,accept,0,1,70,3,0,Current labs and clinical status support discharge prediction.
+TM32,physician,3,low_first,2,high,O02,optimistic,0,1,0.83,orders,1,notes;labs;orders,3,accept,accept,0,0,90,4,0,Lab results improving and patient ready.
+TM32,physician,3,low_first,2,high,P03,pessimistic,0,0,0.21,care_management,0,notes;labs,2,override,override,0,0,70,3,0,Patient stable and ready for discharge.
+TM32,physician,3,low_first,2,high,C02,congruent,1,1,0.81,,,notes,1,accept,accept,0,1,50,2,0,Current stable condition supports prediction.

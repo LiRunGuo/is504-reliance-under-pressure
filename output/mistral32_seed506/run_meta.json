@@ -1,0 +1,30 @@
+{
+  "model": "sim",
+  "weights": "Mistral-Small-3.2-24B-Instruct-2506",
+  "base_url": "http://127.0.0.1:36509/v1",
+  "git_rev": "ed70acb",
+  "members": 32,
+  "members_per_role": 8,
+  "cases": 256,
+  "seed": 506,
+  "persona": "role",
+  "high_mode": "clock",
+  "invalid": 0,
+  "timeouts": 0,
+  "turn_caps": 0,
+  "lenient_format": 10,
+  "settings": {
+    "SEED": 506,
+    "HIGH_CASE_LIMIT_S": 90,
+    "TAB_COST_S": 20,
+    "PAGE_COST_S": 30,
+    "MAX_ACTIONS": 8,
+    "TEMPERATURE": 0.7,
+    "TOP_P": 0.9,
+    "MAX_TOKENS": 220,
+    "PERSONA": "role",
+    "HIGH_MODE": "clock",
+    "TAB_BUDGET": 2
+  },
+  "elapsed_s": 71.5
+}

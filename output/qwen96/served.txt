@@ -1,0 +1,1 @@
+port 48973 model Qwen2.5-7B-Instruct requests served for qwen96: 2804
