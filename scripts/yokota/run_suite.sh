@@ -20,7 +20,9 @@ source "$HOME/workspace/projects/is504-reliance/scripts/yokota/env.sh"
 cd "$IS504_CODE"
 
 SUITE=${1:-smoke}
-PORT=${IS504_PORT:-8000}
+# Each job takes a free port. Jobs that share a node must not both use 8000: one job's clients would then reach
+# another job's server and the results would silently come from the wrong model (see docs/PROTOCOL.md).
+PORT=${IS504_PORT:-$(python -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')}
 # Each entry: name members seed persona high_mode
 case "$SUITE" in
   smoke)   MODEL=Mistral-Small-3.2-24B-Instruct-2506
@@ -53,13 +55,33 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
   python -c "import numpy, pandas, scipy, statsmodels, matplotlib as m; print('numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'statsmodels', statsmodels.__version__, 'matplotlib', m.__version__)"
 } > "$LOGDIR/versions.txt" 2>&1
 
-# Same serving setup as the main study (A100, default attention backend). Earlier B200 runs with Triton attention
-# showed a looping failure in Llama and Qwen; see docs/PROTOCOL.md.
+# Same serving setup as the main study (A100, default attention backend).
 "$IS504_VLLM_ENV/bin/vllm" serve "$MODEL_DIR" --served-model-name sim --port "$PORT" \
   --max-model-len 4096 --gpu-memory-utilization 0.85 --seed 504 \
   "${FORMAT_ARGS[@]}" > "$LOGDIR/vllm.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
+
+# Wait until this job's own server answers with the expected model. Stop if the server exits, or if the port
+# answers with a different model (that would mean another job's server is being used).
+python - "$PORT" "$MODEL" "$VLLM_PID" <<'PY'
+import os, sys, time, urllib.request
+port, model, pid = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for _ in range(180):
+    try:
+        os.kill(pid, 0)  # raises if our server process has exited
+    except OSError:
+        sys.exit("vLLM exited before it was ready; see vllm.log")
+    try:
+        body = urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=5).read().decode()
+        if model in body:
+            print(f"server ready on port {port}, serving {model}")
+            sys.exit(0)
+        sys.exit(f"port {port} answers with a different model: {body[:200]}")
+    except OSError:
+        time.sleep(5)  # not listening yet
+sys.exit(f"server on port {port} did not come up within 15 minutes")
+PY
 
 export IS504_BASE_URL=http://127.0.0.1:$PORT/v1
 export IS504_MODEL_NAME=sim
@@ -71,9 +93,14 @@ for spec in "${RUNS[@]}"; do
   mkdir -p "$OUT"
   cp "$LOGDIR/versions.txt" "$OUT/versions.txt"
   echo "[$(date -u +%T)] run $NAME: members $MEMBERS seed $SEED persona $PERSONA high_mode $HIGHMODE"
+  before=$(grep -c 'HTTP/1.1" 200' "$LOGDIR/vllm.log" || true)
   IS504_SEED=$SEED IS504_PERSONA=$PERSONA IS504_HIGH_MODE=$HIGHMODE \
     python -u code/run_experiment.py --out "$OUT" --members "$MEMBERS" --workers 16 > "$OUT/run.log" 2>&1
   tail -1 "$OUT/run.log"
+  # Record how many requests this job's server answered for this run; zero means the run did not use it.
+  after=$(grep -c 'HTTP/1.1" 200' "$LOGDIR/vllm.log" || true)
+  echo "port $PORT model $MODEL requests served for $NAME: $((after - before))" | tee "$OUT/served.txt"
+  [ $((after - before)) -gt 0 ] || { echo "!! no requests reached this job's server for $NAME"; exit 1; }
   python -u code/analyze.py --run "$OUT" > "$OUT/analysis.log" 2>&1 \
     || { echo "!! analysis failed for $NAME"; tail -20 "$OUT/analysis.log"; }
 done
